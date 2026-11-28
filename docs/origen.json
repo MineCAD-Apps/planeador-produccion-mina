@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-27",
+  "sourceRepository": "https://github.com/MineCAD-Apps/reporte-operativo-mina",
+  "sourceCommit": "bb6b2d7c37b1c3545cdfd20c21836fda02f6677f",
+  "files": {
+    "planeacion.html": "8da8c65b2ed258a2e87939538f007df5976895d963c26fe4f9e1bbdabf5dcd56",
+    "plan.css": "60343b0dc73e3d6388e0b43e072f8c1de9f28453ac99835411a184652ee39011",
+    "plan-print.css": "1db7a4b9c7414ea24baaf12646ec17ba12ef5c174e061b0f7a8e44ca42c58ca5",
+    "app.mjs": "ff4a6d8b509c87697243c20459408f9bacca1a2eb300e022036b5b7c29401ef0",
+    "plan-print.mjs": "9cffadfa7b918c6c1353ed594ff6390b922f358f417a63425c3c007d3de89d94",
+    "mine-production.mjs": "6c32538098821f3f873fd31cb8edae517b44deae592d3f28e4992707505e15b0",
+    "production.mjs": "d5e5a0f48a2a56419ad19a0943fbbea34e3fa232003a22e12b32c4b7a6de4a1a",
+    "year-range.mjs": "3dfafec00f87a5a8e17883c1c3e193fc170f3d2a95fea9f3d563ab10f1341154",
+    "capacity-editor.mjs": "10ab5c9458288b35cf2f5284507749618526296b267093345931dafe283b19c3",
+    "capacity.mjs": "6e87742dd926cf363dfb47eafffba29835dffb4b272028bc59f79038d1842e25",
+    "plan-signature.mjs": "e7a5a1f88d9a190998c0520cc424a0d27f592b8ed7df2f1a165672bbd54d6ec4",
+    "resources.mjs": "737b2e0ba09c453ae9c21e095550d9245941029d252bd77f8a1e0931d1c43228",
+    "project-sync.mjs": "c8ede26199b25c6b78c61883378cfe3a1eb8feeaad452c6e608ea3b226352bd2",
+    "engine.mjs": "fa44875e82ce517073106042a308fd2d18a8932ea743bb3bf1be4047a0870117",
+    "report-views.mjs": "104609574ceaccd4502310db1c3f62bcb70ff3d125ebd47d74d0f24a2b979797",
+    "api-client.mjs": "7a64058110540a1489ade576d44de7c0cc23d1f9ee70f6ce4f898f0c3e726ace",
+    "planning-config.mjs": "a33940ff51c5bef5836ce22ac85ee6ae195980b397ccd4df6d38b6fc3549d43d",
+    "comparacion-planes.html": "f0c6654865768e2a45467d323dc71e57d860ede1c6e8ee9de08a6090b81f81cc"
+  },
+  "notes": "Extracción desde GitHub. Historial Git original no importado. El repositorio de origen no contiene el servicio Apps Script de planeación; se conserva su conexión vigente."
+}
