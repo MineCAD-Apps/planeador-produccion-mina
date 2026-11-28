@@ -1,5 +1,5 @@
-import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=minas-3';
-import {weekAt,tick} from './engine.mjs?v=minas-3';
+import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=minas-4';
+import {weekAt,tick} from './engine.mjs?v=minas-4';
 // Scenarios follow the current work catalog; scenario-specific settings survive by ID.
 export function reconcileProject(base,input){
  const p=JSON.parse(JSON.stringify(input)),ids=new Set(base.works.map(w=>w.id)),notes=[];

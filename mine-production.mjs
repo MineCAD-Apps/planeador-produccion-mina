@@ -1,4 +1,4 @@
-import { limitFor, productionPerMeter } from './production.mjs?v=minas-3';
+import { limitFor, productionPerMeter } from './production.mjs?v=minas-4';
 
 const zoneGrades = new Map([
   ['Z-UH-1750-N', 182.18], ['Z-UH-1750-S', 182.18], ['Z-UH-1770-S', 147.61],

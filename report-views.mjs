@@ -5,8 +5,8 @@ export const monthName=key=>months[+key.slice(5)-1]+' de '+key.slice(0,4);
 const shortMonth=key=>months[+key.slice(5)-1].slice(0,3)+'-'+key.slice(2,4);
 const dateLabel=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'—';
 
-import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=minas-3';
-import { RESOURCE_ROWS } from './resources.mjs?v=minas-3';
+import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=minas-4';
+import { RESOURCE_ROWS } from './resources.mjs?v=minas-4';
 
 const num = n => n == null ? '—' : fmt(n);
 const percent = n => n == null ? '—' : fmt(100*n,1)+'%';
@@ -25,7 +25,8 @@ const kpiRows = [
 const annualNote = 'AgEq ponderado por toneladas programadas a patio. El promedio queda pendiente cuando faltan bloques con AgEq.';
 
 function resourceRows(resources) {
- return dataRows(RESOURCE_ROWS.map(([key,label])=>[key,label,integer]),resources.requirements);
+ const labels={crews:'Demanda equivalente de barrenación',support:'Demanda equivalente de sostenimiento',crewTotal:'Cuadrillas compartidas mínimas'};
+ return dataRows(RESOURCE_ROWS.map(([key,label])=>[key,resources.sharedCrew?labels[key]:label,integer]),resources.requirements);
 }
 
 export function resourcesDetailReport(record, r){
@@ -65,7 +66,7 @@ export function monthlyExcelReport({month,mine,works,quantities,record,resources
  <div class="excel-month-layout"><aside class="monthly-inputs"><h3 class="excel-caption">Producción y rendimientos · todas las obras</h3>
  <table class="input-detail-sheet"><tbody>${dataRows([...productionRows,...kpiRows],record)}<tr><th scope="row">Tope del mes</th><td class="num">${limit}</td></tr></tbody></table>
  <h3 class="excel-caption">Insumos y cuadrillas</h3><table class="input-detail-sheet"><tbody>${dataRows(INPUT_ROWS,record)}${resourceRows(resources)}</tbody></table>
- <p class="report-note">${annualNote}</p>${record.issues.length?`<p class="report-note">${esc(record.issues.join(' '))}</p>`:''}</aside><div class="monthly-works">${sections}</div></div></article>`;
+ <p class="report-note">${annualNote}</p>${resources.sharedCrew?'<p class="report-note">Barrenación y sostenimiento comparten cuadrillas. El mínimo mensual suma sus turnos antes de redondear y requiere distribuir la carga entre días.</p>':''}${record.issues.length?`<p class="report-note">${esc(record.issues.join(' '))}</p>`:''}</aside><div class="monthly-works">${sections}</div></div></article>`;
 }
 
 const ANNUAL_ROWS = [...productionRows,...kpiRows,...INPUT_ROWS].map(([key,label,format=num])=>({

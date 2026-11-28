@@ -2,16 +2,16 @@
   "date": "2026-11-28",
   "reason": "Barrenos conciliados; planes por mina; vaciado y parámetros de escenarios de Santa María.",
   "files": {
-    "app.mjs": "5d54d0b475f62f35fdef783693b95f55e745cab0835701de1a2369d97621cc89",
-    "capacity-editor.mjs": "15649faaac2fd9b7a612fd514bc062c84efc56a3950cfcf759bd8dd247da8e11",
-    "capacity.mjs": "48dedbc9edd6823d5fb6b3fc237dd817c5ea862dfb1b52e7b6f4e6bb6c95907a",
-    "engine.mjs": "9321ca8c84b41b1560797c5b9c7384ba5e9d436b3f89ef6392b0c9bb4090e563",
-    "mine-context.mjs": "ce010a35da8db35104ef016dd50a35d4ec738757464a25104cd2f72539f52bd7",
-    "mine-production.mjs": "5adc006ab9e15e0b9b39bd5ab5ec0ea985327c7d440750ad2c932f8c8df8358a",
-    "plan-signature.mjs": "a15128bffbfbe4c4736e952cadfa8becf79adf1fbf2b70271ece26257833f11b",
+    "app.mjs": "4293b263ee8d785cea7309798c6ab94fc80e246451a6e2c20aad7d0bf6ccb98e",
+    "capacity-editor.mjs": "dc68bb5b70ba4859801d3ea03c49f9865e231ba9aa446274c7b91d82492f46f4",
+    "capacity.mjs": "8e18ca09e1f7714bb9936f90c95fb6a568b39f9f8a17801cc218fd5ef6288291",
+    "engine.mjs": "04c138b26f6b49cb96f095066d1cee569672f72b49248c550ebb60bdd1d4342a",
+    "mine-context.mjs": "f5cc7d1e9bfde63cd2d629fb59bc956de40b1564c10b6c354b851af2031497df",
+    "mine-production.mjs": "2df0c3d967ba202f1a9e187eed015ac99ef910e2182d831c8e42f41430f1554f",
+    "plan-signature.mjs": "c22e97cf42d6627c2e231c7f29fe63553de943bf19e46d9fb2ded62fd0d327cf",
     "production.mjs": "43d78e589f90f79dda85be7ad53f9a4d573a83a69d1dfaead5e6359eb8adf33a",
-    "project-sync.mjs": "70664950e87b929535e6a6fb880b9acf13c1f50762e7740e9e89442191d97f6b",
-    "report-views.mjs": "ca3725ccc807441e9ffc60dc7a636ca4193c15b1b6b6efcb165004ea47dfe19d",
+    "project-sync.mjs": "79e8724fe1d0adadaf33952e2c6293cca077144e7e33e4384eb65c9e203945dc",
+    "report-views.mjs": "6202f91c417d362d75e0c386ca75c25214a491c50e66927d35eb7789b4dee208",
     "resources.mjs": "1b71f22ff011744b5861968e92a0e4e7d8b88d92bf832fc2806c1fa1d56b2a13"
   }
 }

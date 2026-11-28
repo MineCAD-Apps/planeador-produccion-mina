@@ -1,15 +1,15 @@
-import {mineLabel,plansForMine,planBase,draftKeys} from './mine-context.mjs?v=minas-3';
-import {printActivePlan} from './plan-print.mjs?v=minas-3';
-import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=minas-3';
-import {availableYears,yearPeriod} from './year-range.mjs?v=minas-3';
-import {openCapacityEditor} from './capacity-editor.mjs?v=minas-3';
-import {reconcileProject} from './project-sync.mjs?v=minas-3';
-import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=minas-3';
-import {monthlyResources} from './resources.mjs?v=minas-3';
-import {isRaise} from './capacity.mjs?v=minas-3';
-import {PlanningClient} from './api-client.mjs?v=minas-3';
+import {mineLabel,planLabel,plansForMine,planBase,draftKeys} from './mine-context.mjs?v=minas-4';
+import {printActivePlan} from './plan-print.mjs?v=minas-4';
+import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=minas-4';
+import {availableYears,yearPeriod} from './year-range.mjs?v=minas-4';
+import {openCapacityEditor} from './capacity-editor.mjs?v=minas-4';
+import {reconcileProject} from './project-sync.mjs?v=minas-4';
+import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=minas-4';
+import {monthlyResources} from './resources.mjs?v=minas-4';
+import {isRaise} from './capacity.mjs?v=minas-4';
+import {PlanningClient} from './api-client.mjs?v=minas-4';
 import {planningConfig} from './planning-config.mjs';
-import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=minas-3';
+import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=minas-4';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(n,d=2)=>n===null||n===undefined?'—':Number(n).toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:d}),clone=x=>JSON.parse(JSON.stringify(x));
 let STORAGE,DRAFT;let base,plan,result,months,productionCache=new Map(),dirty=false,tab='months',reportMonth='',editHandler,proposal,cloud=false,compareMode=document.body.dataset.view==='compare';
 let catalog,currentMine=new URL(location.href).searchParams.get('mina')||localStorage.getItem('minecad.planning.mine')||'unificacion';
@@ -33,11 +33,11 @@ async function init(){try{busy(true);base={sourceSHA256:'planning-live-v2',works
  fillMines();ensureInitialPlan();if(!base.plans.length)throw Error('La mina no contiene obras para planear');plan=clone(base.plans[0]);const draft=localStorage.getItem(DRAFT);if(draft&&!compareMode){try{const d=JSON.parse(draft);if(d.sourceSHA===base.sourceSHA256&&d.plan&&(!d.plan.mineId||d.plan.mineId===currentMine)&&confirm('Hay un borrador sin guardar. ¿Quieres recuperarlo?')){plan=reconcileProject(base,d.plan);dirty=true}}catch{}}
  fillPlans();calculate();$('#sourceInfo').textContent=compareMode?'':'Plan: '+plan.name;$('#planner').hidden=compareMode;$('#comparison').hidden=!compareMode;$('#planToolbar').hidden=compareMode;if(compareMode){$('#heading').textContent='Comparación de resúmenes anuales';$('#compareLink').classList.add('active')}else $('#plannerLink').classList.add('active');if(false){$('#plannerLink').href='#programar';$('#compareLink').href='#comparar';for(const [id,value]of [['plannerLink',false],['compareLink',true]])$('#'+id).onclick=e=>{e.preventDefault();compareMode=value;$('#planner').hidden=value;$('#comparison').hidden=!value;$('#planToolbar').hidden=value;$('#heading').textContent=value?'Comparación de planes':'Planeación y escenarios';render()}}if(window.MINECAD_APP_URL){$('#plannerLink').href=window.MINECAD_APP_URL;$('#compareLink').href=window.MINECAD_APP_URL+'?vista=comparar'}render();rememberMine();}catch(e){$('#content').innerHTML='';$('#compareResults').innerHTML='';$('#planName').textContent='';$('#planComments').textContent='';$('#connection').textContent='No se pudo cargar el plan';$('#connection').hidden=false;$('#connectionTools').hidden=false;$('#save').disabled=true;fail(e)}finally{busy(false)}}
 function fillMines(){$('#mine').innerHTML=base.mines.map(m=>`<option value="${esc(m.id)}" ${m.count?'':'disabled'}>${esc(mineLabel(m))}${m.count?'':' · sin obras'}</option>`).join('');$('#mine').value=currentMine;$('#mineName').textContent=mineLabel(base.mines.find(m=>m.id===currentMine)||{id:currentMine,name:'Planeación'});}
-function initialPlan(){const dates=base.initial.map(w=>w.earliest).filter(Boolean).sort(),start=dates[0]||new Date().toISOString().slice(0,10),monday=weekAt(tick(start));return {id:crypto.randomUUID(),mineId:currentMine,name:$('#mineName').textContent+' · Plan base',comments:'',start:monday,createdAt:'',updatedAt:'',revision:0,works:Object.fromEntries(base.works.map(w=>[w.id,{quantity:w.planned,earliest:base.initial.find(i=>i.id===w.id)?.earliest||start,priority:w.priority,resourceGroup:w.resourceGroup}])),rates:base.works.map(w=>({workId:w.id,week:monday,rate:base.initial.find(i=>i.id===w.id)?.rate||0})),pauses:[],capacities:[]}}
+function initialPlan(){const defaults=base.plans.find(p=>p.mineSettings);const dates=base.initial.map(w=>w.earliest).filter(Boolean).sort(),start=dates[0]||new Date().toISOString().slice(0,10),monday=weekAt(tick(start));return {id:crypto.randomUUID(),mineId:currentMine,name:$('#mineName').textContent+' · Plan base',comments:'',start:monday,createdAt:'',updatedAt:'',revision:0,works:Object.fromEntries(base.works.map(w=>[w.id,{quantity:w.planned,earliest:base.initial.find(i=>i.id===w.id)?.earliest||start,priority:w.priority,resourceGroup:w.resourceGroup}])),rates:base.works.map(w=>({workId:w.id,week:monday,rate:base.initial.find(i=>i.id===w.id)?.rate||0})),pauses:[],capacities:[],...(defaults?{crewInputs:clone(defaults.crewInputs),fleetAvailability:clone(defaults.fleetAvailability),workModels:clone(defaults.workModels),mineSettings:clone(defaults.mineSettings)}:{})}}
 function ensureInitialPlan(){if(!base.plans.length&&base.works.length)base.plans.push(initialPlan())}
 $('#mine').onchange=()=>{const nextMine=$('#mine').value;if(dirty&&!confirm('Hay cambios sin guardar. ¿Descartarlos y cambiar de mina?')){$('#mine').value=currentMine;return}const prior={mine:currentMine,base,plan,result,months,dirty,reportMonth,selected:new Set(compareSelected),initialized:window.compareInitialized};try{currentMine=nextMine;selectMineScope();base=fromCloud(catalog);fillMines();ensureInitialPlan();plan=clone(base.plans[0]);dirty=false;reportMonth='';compareSelected.clear();window.compareInitialized=false;$('#search').value='';$('#type').value='';fillPlans();calculate();render();rememberMine();}catch(e){currentMine=prior.mine;selectMineScope();({base,plan,result,months,dirty,reportMonth}=prior);compareSelected=prior.selected;window.compareInitialized=prior.initialized;productionCache.clear();fillMines();fillPlans();render();fail(Error('No se pudo abrir la mina seleccionada. Se conserva la vista de '+$('#mineName').textContent+'. '+e.message));}};
 function rememberMine(){localStorage.setItem('minecad.planning.mine',currentMine);const url=new URL(location.href);url.searchParams.set('mina',currentMine);history.replaceState(null,'',url);for(const id of ['plannerLink','compareLink']){const link=new URL($('#'+id).href);link.searchParams.set('mina',currentMine);$('#'+id).href=link.href;}}
-function fillPlans(){const selected=plan?.id;$('#plans').innerHTML=base.plans.map(p=>`<option value="${esc(p.id)}">${esc($('#mineName').textContent)} · ${esc(p.name)}</option>`).join('');if(base.plans.some(p=>p.id===selected))$('#plans').value=selected}
+function fillPlans(){const selected=plan?.id;$('#plans').innerHTML=base.plans.map(p=>`<option value="${esc(p.id)}">${esc(planLabel($('#mineName').textContent,p))}</option>`).join('');if(base.plans.some(p=>p.id===selected))$('#plans').value=selected}
 function calculate(){base=planBase(base,plan);validate(base,plan);if(plan.autoAdjust&&!plan.leveledSegments)plan=levelCapacity(base,plan);result=schedule(base,plan);months=monthly(result);productionCache.clear();syncYears()}
 function period(){const from=$('#from').value,to=$('#to').value;if(!from||!to||from>to)throw Error('Selecciona un periodo válido');return {from,to}}
 function monthKeys(){const{from,to}=period(),out=[];let y=+from.slice(0,4),m=+from.slice(5);while(`${y}-${String(m).padStart(2,'0')}`<=to){out.push(`${y}-${String(m).padStart(2,'0')}`);m++;if(m>12){y++;m=1}if(out.length>1200)throw Error('Selecciona un periodo de hasta 100 años para visualizar')}return out}
@@ -57,7 +57,7 @@ function render(){try{clearError();$('#metrics').hidden=compareMode||tab!=='week
   ['Fin de todo el plan',endDate(result.end),'Fuera del filtro de visualización']
  ]);
  }
- $('#dirty').textContent=dirty?'Cambios sin guardar':'';$('#planName').textContent=plan.name;$('#planComments').textContent=plan.comments||'';
+ $('#sourceInfo').textContent=compareMode?'':planLabel($('#mineName').textContent,plan);$('#dirty').textContent=dirty?'Cambios sin guardar':'';$('#planName').textContent=plan.name;$('#planComments').textContent=plan.comments||'';
  const warnings=[...(plan.projectUpdates||[]),...(plan.mineSettings?.warnings||[]),...result.warnings];if(plan.productionCaps?.length&&!result.productionAdjustment)warnings.push('Límites mensuales configurados pero aún no aplicados: ejecuta Autoajustar en disparos.');if(!(plan.capacities||[]).length)warnings.push('Capacidad sin definir: no se ha verificado disponibilidad de recursos.');if(result.capacities.length)warnings.push(`${result.capacities.length} intervalos exceden la capacidad declarada. Usa «Proponer ajuste» para revisar una alternativa.`);if(plan.levelingSource&&!plan.leveledSegments)warnings.push('El ajuste guardado no tiene segmentos de ejecución.');$('#warnings').hidden=compareMode;$('#warnings').innerHTML=warnings.length?`<details><summary>${warnings.length} avisos del plan</summary><ul>${warnings.map(w=>'<li>'+esc(w)+'</li>').join('')}</ul></details>`:'';
  if(compareMode)renderComparison();else if(tab==='weeks')renderWeeks();else if(tab==='months')renderMonths();else renderAnnual();}catch(e){fail(e)}}
 function syncYears(){
@@ -86,7 +86,7 @@ function renderWeeks(){
   dependencies:base.dependencies,formatStart:dateAt,formatEnd:endDate
  });
 }
-function resourcesFor(month){return monthlyResources({month,works:base.works,quantities:months[month]||{},details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise,sharedCrew:!!plan.mineSettings?.sharedCrew,bounds:plan.mineSettings?.calendar})}
+function resourcesFor(month){return monthlyResources({month,works:base.works,quantities:months[month]||{},details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise,sharedCrew:!!plan.mineSettings?.sharedCrew,bounds:plan.mineSettings?.calendar?{from:dateAt(result.start),to:endDate(result.end)}:undefined})}
 function monthlyReport(month){
  return monthlyExcelReport({
   month,mine:$('#mineName').textContent,works:selectedWorks(),quantities:months[month]||{},

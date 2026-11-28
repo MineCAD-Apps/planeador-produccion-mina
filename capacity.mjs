@@ -1,4 +1,4 @@
-import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=minas-3';
+import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=minas-4';
 // Discrete mine-wide linear capacity, in complete 1.5 m blast equivalents.
 export const BLAST=1.5;
 const EPS=1e-8;

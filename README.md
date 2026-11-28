@@ -48,3 +48,11 @@ Cuadrillas toma el número de barrenos calculado por Insumos para cada obra y me
 Si faltan barrenos válidos, la demanda de barrenación queda pendiente. Los rendimientos siguen siendo 50 barrenos/turno para frentes y Tumbe, y el rendimiento configurado para contrapozos. El cálculo de personal compartido y la integración del vaciado de Santa María son cambios separados.
 
 `docs/origen.json` conserva los hashes originales de la extracción; `docs/revisiones.json` registra los módulos modificados por esta corrección.
+
+## Planes separados por mina
+
+El selector Mina / proyecto filtra los escenarios por `mineId`. La mina elegida se conserva en la dirección y en el navegador, y cada mina tiene su propio borrador. Si falla un cambio de proyecto, se restaura la mina anterior junto con su reporte. Los nuevos planes de un proyecto heredan los parámetros de su escenario base cuando existen.
+
+Santa María se carga desde la base privada de Google, sin datos operativos incluidos en este repositorio. Su escenario base conserva el detalle diario importado mediante segmentos y su firma de cálculo. El tipo Vaciado expresa toneladas existentes a retirar y usa la recuperación de `workModels` para separar material movido y mineral producible; no genera barrenos ni sostenimiento. `mineSettings` conserva jornada, flota, rutas, calendario fuente y advertencias. El total de cuadrillas compartidas suma turnos antes de redondear y usa la ventana de trabajo del escenario.
+
+El programa base sigue siendo preliminar: los picos diarios y las restricciones de acarreo necesitan resolverse antes de considerarlo ejecutable. El ajuste automático con tope mensual no admite todavía Vaciado y devuelve un mensaje explícito; las vistas semanal, mensual y anual sí lo incluyen.
