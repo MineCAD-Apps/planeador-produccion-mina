@@ -1,4 +1,4 @@
-import { limitFor, productionPerMeter } from './production.mjs?v=minas-4';
+import { limitFor, productionPerMeter } from './production.mjs?v=ageq-1';
 
 const zoneGrades = new Map([
   ['Z-UH-1750-N', 182.18], ['Z-UH-1750-S', 182.18], ['Z-UH-1770-S', 147.61],
@@ -7,16 +7,18 @@ const zoneGrades = new Map([
 
 export function applyBlockGrades(works, catalog, mineId) {
   const assignments = new Map(catalog?.assignments?.filter(a => a.mineId === mineId).map(a => [a.workId, a]));
-  const zones = new Map(catalog?.zones?.filter(z => z.mineId === mineId).map(z => [z.id, z.name]));
+  const zones = new Map(catalog?.zones?.filter(z => z.mineId === mineId).map(z => [z.id, z]));
   for (const work of works) {
     const assignment = assignments.get(work.id);
     const zoneId = assignment?.zoneId;
-    work.block = zones.get(zoneId) || zoneId || '';
-    work.agEq = mineId === 'unificacion'
+    const zone=zones.get(zoneId),raw=zone?.agEq,value=raw==null||raw===''?NaN:Number(raw);
+    work.block = zone?.name || zoneId || '';
+    work.agEq = Number.isFinite(value)&&value>=0?value:mineId === 'unificacion'
       ? zoneGrades.get(zoneId) ?? zoneGrades.get(work.block.trim().toUpperCase()) ?? null
       : null;
     work.veinWidth = assignment?.veinWidth;
     work.miningWidth = assignment?.miningWidth;
+    work.projectGrade={block:work.block,agEq:work.agEq};
   }
 }
 

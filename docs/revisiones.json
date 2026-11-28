@@ -1,17 +1,17 @@
 {
   "date": "2026-11-28",
-  "reason": "Barrenos conciliados; planes por mina; vaciado y parámetros de escenarios de Santa María.",
+  "reason": "Barrenos conciliados; planes por mina; vaciado, parámetros y AgEq por zona del escenario de Santa María.",
   "files": {
-    "app.mjs": "4293b263ee8d785cea7309798c6ab94fc80e246451a6e2c20aad7d0bf6ccb98e",
-    "capacity-editor.mjs": "dc68bb5b70ba4859801d3ea03c49f9865e231ba9aa446274c7b91d82492f46f4",
-    "capacity.mjs": "8e18ca09e1f7714bb9936f90c95fb6a568b39f9f8a17801cc218fd5ef6288291",
-    "engine.mjs": "04c138b26f6b49cb96f095066d1cee569672f72b49248c550ebb60bdd1d4342a",
-    "mine-context.mjs": "f5cc7d1e9bfde63cd2d629fb59bc956de40b1564c10b6c354b851af2031497df",
-    "mine-production.mjs": "2df0c3d967ba202f1a9e187eed015ac99ef910e2182d831c8e42f41430f1554f",
-    "plan-signature.mjs": "c22e97cf42d6627c2e231c7f29fe63553de943bf19e46d9fb2ded62fd0d327cf",
+    "app.mjs": "12ece9779f8e88ce1e26cd0da7f17f6213efa41f6b6c49247dd3305626a5294f",
+    "capacity-editor.mjs": "c2069f715db052a666130f1aff0284341c551cd692cb954fc92710acf2851ec3",
+    "capacity.mjs": "e978e954e913784ceac88e4ebeea882e1fbce5c97132e3a84212c6a6564a2d16",
+    "engine.mjs": "f001af96fb13ff1401d346186d70495f8f24143306df35dd808d275153149860",
+    "mine-context.mjs": "c19c32fbfe0e8cc01d20146c2de7365afb9496d6b5ca60fe00c7486b63e2b6b2",
+    "mine-production.mjs": "dc97c4783bdb5d3249ee8b12819f638c5cf97854d51644ef04578d03a876c5ea",
+    "plan-signature.mjs": "a8691922241a6c6c6e04c493473fcae7ede0a9d6076721d222ad1c20e34cf0f1",
     "production.mjs": "43d78e589f90f79dda85be7ad53f9a4d573a83a69d1dfaead5e6359eb8adf33a",
-    "project-sync.mjs": "79e8724fe1d0adadaf33952e2c6293cca077144e7e33e4384eb65c9e203945dc",
-    "report-views.mjs": "6202f91c417d362d75e0c386ca75c25214a491c50e66927d35eb7789b4dee208",
+    "project-sync.mjs": "6bcda07994b3cb589b1053b1cf7df31d70f0ab7d3c7556d863b1581b6b8f8f75",
+    "report-views.mjs": "a78f680d420128421157cfb9f1355aeb58c0f591d5ff1e855550c53693e40f93",
     "resources.mjs": "1b71f22ff011744b5861968e92a0e4e7d8b88d92bf832fc2806c1fa1d56b2a13"
   }
 }

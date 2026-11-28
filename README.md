@@ -56,3 +56,9 @@ El selector Mina / proyecto filtra los escenarios por `mineId`. La mina elegida 
 Santa María se carga desde la base privada de Google, sin datos operativos incluidos en este repositorio. Su escenario base conserva el detalle diario importado mediante segmentos y su firma de cálculo. El tipo Vaciado expresa toneladas existentes a retirar y usa la recuperación de `workModels` para separar material movido y mineral producible; no genera barrenos ni sostenimiento. `mineSettings` conserva jornada, flota, rutas, calendario fuente y advertencias. El total de cuadrillas compartidas suma turnos antes de redondear y usa la ventana de trabajo del escenario.
 
 El programa base sigue siendo preliminar: los picos diarios y las restricciones de acarreo necesitan resolverse antes de considerarlo ejecutable. El ajuste automático con tope mensual no admite todavía Vaciado y devuelve un mensaje explícito; las vistas semanal, mensual y anual sí lo incluyen.
+
+## Plata equivalente por zona
+
+`mineSettings.gradeCatalog` contiene los valores de AgEq por mina, veta y zona; `workModels[obra].gradeZoneId` vincula cada obra con una zona explícita del archivo de origen. Los valores operativos permanecen en la base privada. El catálogo del servicio también puede proporcionar `zones[].agEq`; los valores históricos de Unificación se mantienen como respaldo.
+
+El visor muestra la zona asignada y su AgEq en los reportes, y el catálogo en Datos de la mina. Los promedios usan toneladas de mineral producible: el vaciado aporta su tonelaje recuperable y el tepetate no aporta mineral. Una zona sin AgEq deja el promedio pendiente en vez de asignar cero o extrapolar por nivel. Cambiar de escenario restaura los valores de su proyecto antes de aplicar su catálogo para evitar que se arrastren leyes de otro plan.
