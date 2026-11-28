@@ -1,0 +1,11 @@
+{
+  "name": "planeador-produccion-mina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Planeador independiente de producción de mina MineCAD",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "start": "node tools/serve.mjs"
+  }
+}
