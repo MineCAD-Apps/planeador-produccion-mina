@@ -1,10 +1,10 @@
 import {printActivePlan} from './plan-print.mjs?v=patio-1';
 import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=patio-1';
 import {availableYears,yearPeriod} from './year-range.mjs?v=annual-years-1';
-import {openCapacityEditor} from './capacity-editor.mjs?v=patio-1';
+import {openCapacityEditor} from './capacity-editor.mjs?v=barrenos-2';
 import {reconcileProject} from './project-sync.mjs?v=production-1';
-import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=patio-1';
-import {monthlyResources} from './resources.mjs?v=patio-1';
+import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=barrenos-2';
+import {monthlyResources} from './resources.mjs?v=barrenos-2';
 import {isRaise} from './capacity.mjs?v=dated-limit-1';
 import {PlanningClient} from './api-client.mjs?v=production-1';
 import {planningConfig} from './planning-config.mjs';
@@ -82,7 +82,7 @@ function renderWeeks(){
   dependencies:base.dependencies,formatStart:dateAt,formatEnd:endDate
  });
 }
-function resourcesFor(month){return monthlyResources({month,works:base.works,quantities:months[month]||{},blastQuantities:months.blastQuantities?.[month],details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise})}
+function resourcesFor(month){return monthlyResources({month,works:base.works,quantities:months[month]||{},details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise})}
 function monthlyReport(month){
  return monthlyExcelReport({
   month,mine:$('#mineName').textContent,works:selectedWorks(),quantities:months[month]||{},

@@ -39,4 +39,12 @@ No se ha modificado ni retirado la versión de la plataforma. Si se usa otro dom
 
 No incluye captura operativa, reportes diarios, dashboard, voladuras, planos, administración ni el visor semanal `planeacion-programacion.html`, que depende del módulo operativo. El historial anterior permanece en el repositorio de origen; este repositorio comienza con la extracción.
 
-`npm run check` verifica sintaxis, referencias locales, integridad de los módulos copiados y un escenario de programación con precedencia y pausa. No sustituye la verificación autenticada contra Google.
+`npm run check` verifica sintaxis, referencias locales, integridad de los módulos y un escenario de programación con precedencia y pausa. Incluye pruebas de conciliación entre los barrenos de insumos y de cuadrillas. No sustituye la verificación autenticada contra Google.
+
+## Corrección de barrenos del 28-nov-2026
+
+Cuadrillas toma el número de barrenos calculado por Insumos para cada obra y mes. Se elimina la equivalencia de una tonelada por barreno en Tumbe y el recálculo independiente con 1.5 m para los avances. Insumos conserva la distinción entre avance efectivo y disparos completos. La reserva de turnos por desborde se aplica después, sin alterar los barrenos físicos ni el programa.
+
+Si faltan barrenos válidos, la demanda de barrenación queda pendiente. Los rendimientos siguen siendo 50 barrenos/turno para frentes y Tumbe, y el rendimiento configurado para contrapozos. El cálculo de personal compartido y la integración del vaciado de Santa María son cambios separados.
+
+`docs/origen.json` conserva los hashes originales de la extracción; `docs/revisiones.json` registra los módulos modificados por esta corrección.

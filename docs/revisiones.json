@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-28",
+  "reason": "Cuadrillas utiliza los barrenos físicos de Insumos, con parámetros de avance y sección comunes.",
+  "files": {
+    "app.mjs": "de13445ee6f7b7c5d8ea3e80d7d52d1fe8807f06cb51f9b5de23e67d990fb1b6",
+    "resources.mjs": "15f448f1dc7e9ff2c929fdb0d264a281de1c23163b612d860fb0589f171d4601",
+    "report-views.mjs": "3d37c9417c6662848a046ce2910db5b15cb00bef0acfcacd29799bf0f67f6df5",
+    "capacity-editor.mjs": "3a01a7950d1e7e067d8a6b8884c37e7f0cf2567b4d3f7eefb8bcdb4d88eac497"
+  }
+}

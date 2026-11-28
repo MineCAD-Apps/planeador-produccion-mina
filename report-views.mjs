@@ -6,7 +6,7 @@ const shortMonth=key=>months[+key.slice(5)-1].slice(0,3)+'-'+key.slice(2,4);
 const dateLabel=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'—';
 
 import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=patio-1';
-import { RESOURCE_ROWS } from './resources.mjs?v=patio-1';
+import { RESOURCE_ROWS } from './resources.mjs?v=barrenos-2';
 
 const num = n => n == null ? '—' : fmt(n);
 const percent = n => n == null ? '—' : fmt(100*n,1)+'%';
@@ -31,7 +31,7 @@ function resourceRows(resources) {
 export function resourcesDetailReport(record, r){
  const crewRows = [['raiseHoles','Barrenos de contrapozo'],['drillingShifts','Turnos de barrenación'],
   ['reserveShifts','Turnos de reserva'],['supportShifts','Turnos de sostenimiento']];
- return `<p>${r.workdays} días de lunes a sábado. Rendimientos de barrenación: 50 barrenos/turno en obras lineales, ${r.settings.raise} en contrapozos y 1 t/barreno para dimensionar cuadrillas de Tumbe. Reserva de desborde: ${r.settings.overbreak}%.</p>
+ return `<p>${r.workdays} días de lunes a sábado. Las cuadrillas utilizan los mismos barrenos calculados en Insumos previstos. Rendimientos de barrenación: 50 barrenos/turno en frentes y Tumbe; ${r.settings.raise} en contrapozos. Reserva adicional de turnos por desborde: ${r.settings.overbreak}%.</p>
  <h3>Rendimientos y cuadrillas</h3><table class="input-detail-sheet"><tbody>${dataRows(crewRows,r)}${resourceRows(r)}</tbody></table>
  <p>Anclado y enmallado: ${r.settings.support==null?'rendimiento pendiente':num(r.settings.support)+' m²/turno'}.</p>
  <h3>Insumos previstos</h3><table class="input-detail-sheet"><tbody>${dataRows(INPUT_ROWS,record)}</tbody></table>

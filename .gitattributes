@@ -1,0 +1,2 @@
+# Preserve the source bytes recorded in docs/origen.json across checkouts.
+* -text

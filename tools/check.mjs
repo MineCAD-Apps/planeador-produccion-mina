@@ -7,6 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {schedule,monthly,tick} from '../engine.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const manifest=JSON.parse(readFileSync(resolve(root,'docs/origen.json')));
+const revisions=JSON.parse(readFileSync(resolve(root,'docs/revisiones.json')));
 const files=readdirSync(root).filter(f=>/\.(mjs|html|css)$/.test(f));
 for(const file of files){
  const text=readFileSync(resolve(root,file),'utf8');
@@ -17,7 +18,7 @@ for(const file of files){
   if(!ref||/^(?:https?:|data:|#)/.test(ref))continue;
   assert.ok(existsSync(resolve(root,ref)),`${file}: referencia ausente ${ref}`);
  }
- if(manifest.files[file]&&!file.endsWith('.html'))assert.equal(createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex'),manifest.files[file],`${file}: cambió respecto del origen`);
+ if(manifest.files[file]&&!file.endsWith('.html'))assert.equal(createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex'),revisions.files[file]||manifest.files[file],`${file}: cambió respecto de la revisión registrada`);
 }
 assert.ok(!readFileSync(resolve(root,'index.html'),'utf8').includes('reporte-operativo-mina/'));
 const base={works:[{id:'a',name:'Acceso',unit:'m',type:'Desarrollo',target:12},{id:'b',name:'Preparación',unit:'m',type:'Preparación',target:6}],dependencies:[{predecessor:'a',successor:'b',mode:'next-week'}]};
@@ -31,4 +32,5 @@ assert.equal(result.segments.reduce((n,s)=>n+s.quantity,0),18);
 assert.doesNotThrow(()=>monthly(result));
 const cycle=structuredClone(base);cycle.dependencies.push({predecessor:'b',successor:'a',mode:'next-week'});
 assert.throws(()=>schedule(cycle,plan),/Ciclo/);
+await import('./check-resources.mjs');
 console.log(`OK: sintaxis y referencias de ${files.length} archivos, integridad de módulos y programación con pausa/precedencia.`);

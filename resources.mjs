@@ -13,7 +13,7 @@ export function crewSettings(input={}){
  }));
 }
 const up=n=>n>0?Math.max(1,Math.ceil(n-1e-9)):0;
-export function monthlyResources({month,works,quantities,blastQuantities={},details,crewInputs,isRaise=()=>false}){
+export function monthlyResources({month,works,quantities,details,crewInputs,isRaise=()=>false}){
  const [year,m]=month.split('-').map(Number);
  const days=new Date(Date.UTC(year,m,0)).getUTCDate();
  let workdays=0;
@@ -25,18 +25,17 @@ export function monthlyResources({month,works,quantities,blastQuantities={},deta
   const q=quantities[w.id];
   if(!(q>1e-9))continue;
   const d=details.get(w.id)||{};
-  if(w.type==='Tumbe')holes.Tumbe+=q;
-  else if(Object.hasOwn(holes,w.type)&&Number.isFinite(d.holesPerShot)&&d.holesPerShot>0){
-   const n=(blastQuantities[w.id]??q)/1.5*d.holesPerShot;
-   holes[w.type]+=n;if(isRaise(w))raiseHoles+=n;
+  // Insumos owns the physical hole count, including effective advance and full blasts.
+  if(Object.hasOwn(holes,w.type)&&Number.isFinite(d.holes)&&d.holes>=0){
+   holes[w.type]+=d.holes;if(w.unit==='m'&&isRaise(w))raiseHoles+=d.holes;
   }
   else {pending.add('crews');issues.push(w.name+': faltan barrenos de la sección.');}
   if(!Number.isFinite(d.supportArea)||d.supportArea<0){pending.add('support');issues.push(w.name+': falta validar la superficie de sostenimiento.');}
   else {supportArea+=d.supportArea;bolts=bolts==null||d.bolts==null?null:bolts+d.bolts;rolls=rolls==null||d.meshRolls==null?null:rolls+d.meshRolls;}
  }
- const totalHoles=Object.values(holes).reduce((a,b)=>a+b,0);
- const drillingShifts=(totalHoles-raiseHoles)/50+raiseHoles/settings.raise;
- const reserveShifts=drillingShifts*settings.overbreak/100;
+ const totalHoles=pending.has('crews')?null:Object.values(holes).reduce((a,b)=>a+b,0);
+ const drillingShifts=totalHoles===null?null:(totalHoles-raiseHoles)/50+raiseHoles/settings.raise;
+ const reserveShifts=drillingShifts===null?null:drillingShifts*settings.overbreak/100;
  const supportShifts=supportArea===0?0:settings.support==null?null:supportArea/settings.support;
  if(supportArea>0&&supportShifts===null)issues.push('Falta capturar el rendimiento de anclado y enmallado.');
  const requirements={crews:pending.has('crews')?null:up((drillingShifts+reserveShifts)/workdays),support:pending.has('support')||supportShifts===null?null:up(supportShifts/workdays)};
