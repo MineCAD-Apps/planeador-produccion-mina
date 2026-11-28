@@ -5,8 +5,8 @@ export const monthName=key=>months[+key.slice(5)-1]+' de '+key.slice(0,4);
 const shortMonth=key=>months[+key.slice(5)-1].slice(0,3)+'-'+key.slice(2,4);
 const dateLabel=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'—';
 
-import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=patio-1';
-import { RESOURCE_ROWS } from './resources.mjs?v=barrenos-2';
+import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=minas-3';
+import { RESOURCE_ROWS } from './resources.mjs?v=minas-3';
 
 const num = n => n == null ? '—' : fmt(n);
 const percent = n => n == null ? '—' : fmt(100*n,1)+'%';
@@ -16,7 +16,7 @@ const dataRows = (rows, values) => rows.map(([key,label,format]) =>
  `<tr><th scope="row">${esc(label)}</th>${cell(values[key],format)}</tr>`).join('');
 const productionRows = [
  ['tons','Mineral a patio de mina (t)'], ['developmentTons','Mineral de Desarrollo (t)'],
- ['tumbeTons','Tumbe (t)'], ['meters','Desarrollo + Preparación (m)'],
+ ['tumbeTons','Tumbe (t)'], ['vaciadoTons','Mineral producible de vaciado (t)'], ['movedTons','Material total a mover (t)'], ['meters','Desarrollo + Preparación (m)'],
  ['agEq','AgEq ponderado'], ['gradeCoverage','Tonelaje con AgEq',percent],
 ];
 const kpiRows = [
@@ -31,7 +31,7 @@ function resourceRows(resources) {
 export function resourcesDetailReport(record, r){
  const crewRows = [['raiseHoles','Barrenos de contrapozo'],['drillingShifts','Turnos de barrenación'],
   ['reserveShifts','Turnos de reserva'],['supportShifts','Turnos de sostenimiento']];
- return `<p>${r.workdays} días de lunes a sábado. Las cuadrillas utilizan los mismos barrenos calculados en Insumos previstos. Rendimientos de barrenación: 50 barrenos/turno en frentes y Tumbe; ${r.settings.raise} en contrapozos. Reserva adicional de turnos por desborde: ${r.settings.overbreak}%.</p>
+ return `<p>${r.workdays} días de trabajo del periodo. Las cuadrillas utilizan los mismos barrenos calculados en Insumos previstos. Rendimientos de barrenación: 50 barrenos/turno en frentes y Tumbe; ${r.settings.raise} en contrapozos. Reserva adicional de turnos por desborde: ${r.settings.overbreak}%.</p>${r.sharedCrew?'<p>Barrenación y sostenimiento comparten personal y máquina. El total suma los turnos antes de redondear; los renglones por actividad muestran demandas equivalentes, no plantillas que deban sumarse.</p>':''}
  <h3>Rendimientos y cuadrillas</h3><table class="input-detail-sheet"><tbody>${dataRows(crewRows,r)}${resourceRows(r)}</tbody></table>
  <p>Anclado y enmallado: ${r.settings.support==null?'rendimiento pendiente':num(r.settings.support)+' m²/turno'}.</p>
  <h3>Insumos previstos</h3><table class="input-detail-sheet"><tbody>${dataRows(INPUT_ROWS,record)}</tbody></table>
@@ -48,8 +48,8 @@ export function inputDetailReport(work, month, record){
 export function monthlyExcelReport({month,mine,works,quantities,record,resources,grades=[]}){
  const byWork=new Map(grades.filter(g=>g.mes===month).map(g=>[g.obra_id,g]));
  const metals=['Au','Ag','Pb','Cu','Zn'].filter(key=>works.some(w=>record.details.has(w.id) && byWork.get(w.id)?.[key] != null && byWork.get(w.id)[key]!==''));
- const sections=['Tumbe','Desarrollo','Preparación'].map(type=>{
-  const unit=type==='Tumbe'?'t':'m';
+ const sections=['Tumbe','Desarrollo','Preparación',...(works.some(w=>w.type==='Vaciado')?['Vaciado']:[])].map(type=>{
+  const unit=['Tumbe','Vaciado'].includes(type)?'t':'m';
   const active=works.filter(w=>w.type===type && record.details.has(w.id));
   const rows=active.map(w=>{
    const detail=record.details.get(w.id);

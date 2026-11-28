@@ -1,6 +1,6 @@
-import {capacitySuggestion,normalWeeklyLimit,weeklyLimitEvents} from './capacity.mjs?v=dated-limit-1';
-import {productionCaps} from './production.mjs?v=production-1';
-import {CREW_INPUTS,crewSettings} from './resources.mjs?v=barrenos-2';
+import {capacitySuggestion,normalWeeklyLimit,weeklyLimitEvents} from './capacity.mjs?v=minas-3';
+import {productionCaps} from './production.mjs?v=minas-3';
+import {CREW_INPUTS,crewSettings} from './resources.mjs?v=minas-3';
 export function capacityEvents(rows,start){
  const dates=new Set();const events=rows.map(r=>{
   const date=String(r.from||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date+'T00:00:00Z'))||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw Error('Indica una fecha válida para cada capacidad.');

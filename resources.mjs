@@ -13,11 +13,11 @@ export function crewSettings(input={}){
  }));
 }
 const up=n=>n>0?Math.max(1,Math.ceil(n-1e-9)):0;
-export function monthlyResources({month,works,quantities,details,crewInputs,isRaise=()=>false}){
+export function monthlyResources({month,works,quantities,details,crewInputs,isRaise=()=>false,sharedCrew=false,bounds}){
  const [year,m]=month.split('-').map(Number);
  const days=new Date(Date.UTC(year,m,0)).getUTCDate();
  let workdays=0;
- for(let i=1;i<=days;i++)if(new Date(Date.UTC(year,m-1,i)).getUTCDay()!==0)workdays++;
+ for(let i=1;i<=days;i++){const date=`${month}-${String(i).padStart(2,'0')}`;if(new Date(Date.UTC(year,m-1,i)).getUTCDay()!==0&&(!bounds||date>=bounds.from&&date<=bounds.to))workdays++;}
  const holes={Desarrollo:0,Preparación:0,Tumbe:0},issues=[],pending=new Set();
  const settings=crewSettings(crewInputs);
  let raiseHoles=0,supportArea=0,bolts=0,rolls=0;
@@ -25,6 +25,7 @@ export function monthlyResources({month,works,quantities,details,crewInputs,isRa
   const q=quantities[w.id];
   if(!(q>1e-9))continue;
   const d=details.get(w.id)||{};
+  if(w.type==='Vaciado')continue;
   // Insumos owns the physical hole count, including effective advance and full blasts.
   if(Object.hasOwn(holes,w.type)&&Number.isFinite(d.holes)&&d.holes>=0){
    holes[w.type]+=d.holes;if(w.unit==='m'&&isRaise(w))raiseHoles+=d.holes;
@@ -40,5 +41,6 @@ export function monthlyResources({month,works,quantities,details,crewInputs,isRa
  if(supportArea>0&&supportShifts===null)issues.push('Falta capturar el rendimiento de anclado y enmallado.');
  const requirements={crews:pending.has('crews')?null:up((drillingShifts+reserveShifts)/workdays),support:pending.has('support')||supportShifts===null?null:up(supportShifts/workdays)};
  requirements.crewTotal=requirements.crews===null||requirements.support===null?null:requirements.crews+requirements.support;
- return {month,workdays,holes,totalHoles,requirements,issues,settings,raiseHoles,drillingShifts,reserveShifts,supportArea,bolts,rolls,supportShifts};
+ if(sharedCrew&&requirements.crewTotal!==null)requirements.crewTotal=up((drillingShifts+reserveShifts+supportShifts)/(workdays||1));
+ return {month,workdays,holes,totalHoles,requirements,issues,settings,raiseHoles,drillingShifts,reserveShifts,supportArea,bolts,rolls,supportShifts,sharedCrew};
 }

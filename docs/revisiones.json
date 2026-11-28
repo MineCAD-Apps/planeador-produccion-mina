@@ -1,10 +1,17 @@
 {
   "date": "2026-11-28",
-  "reason": "Cuadrillas utiliza los barrenos físicos de Insumos, con parámetros de avance y sección comunes.",
+  "reason": "Barrenos conciliados; planes por mina; vaciado y parámetros de escenarios de Santa María.",
   "files": {
-    "app.mjs": "de13445ee6f7b7c5d8ea3e80d7d52d1fe8807f06cb51f9b5de23e67d990fb1b6",
-    "resources.mjs": "15f448f1dc7e9ff2c929fdb0d264a281de1c23163b612d860fb0589f171d4601",
-    "report-views.mjs": "3d37c9417c6662848a046ce2910db5b15cb00bef0acfcacd29799bf0f67f6df5",
-    "capacity-editor.mjs": "3a01a7950d1e7e067d8a6b8884c37e7f0cf2567b4d3f7eefb8bcdb4d88eac497"
+    "app.mjs": "5d54d0b475f62f35fdef783693b95f55e745cab0835701de1a2369d97621cc89",
+    "capacity-editor.mjs": "15649faaac2fd9b7a612fd514bc062c84efc56a3950cfcf759bd8dd247da8e11",
+    "capacity.mjs": "48dedbc9edd6823d5fb6b3fc237dd817c5ea862dfb1b52e7b6f4e6bb6c95907a",
+    "engine.mjs": "9321ca8c84b41b1560797c5b9c7384ba5e9d436b3f89ef6392b0c9bb4090e563",
+    "mine-context.mjs": "ce010a35da8db35104ef016dd50a35d4ec738757464a25104cd2f72539f52bd7",
+    "mine-production.mjs": "5adc006ab9e15e0b9b39bd5ab5ec0ea985327c7d440750ad2c932f8c8df8358a",
+    "plan-signature.mjs": "a15128bffbfbe4c4736e952cadfa8becf79adf1fbf2b70271ece26257833f11b",
+    "production.mjs": "43d78e589f90f79dda85be7ad53f9a4d573a83a69d1dfaead5e6359eb8adf33a",
+    "project-sync.mjs": "70664950e87b929535e6a6fb880b9acf13c1f50762e7740e9e89442191d97f6b",
+    "report-views.mjs": "ca3725ccc807441e9ffc60dc7a636ca4193c15b1b6b6efcb165004ea47dfe19d",
+    "resources.mjs": "1b71f22ff011744b5861968e92a0e4e7d8b88d92bf832fc2806c1fa1d56b2a13"
   }
 }

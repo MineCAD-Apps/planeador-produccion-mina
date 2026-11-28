@@ -1,4 +1,4 @@
-import { limitFor, productionPerMeter } from './production.mjs?v=production-1';
+import { limitFor, productionPerMeter } from './production.mjs?v=minas-3';
 
 const zoneGrades = new Map([
   ['Z-UH-1750-N', 182.18], ['Z-UH-1750-S', 182.18], ['Z-UH-1770-S', 147.61],
@@ -31,7 +31,7 @@ export const INPUT_ROWS = [
 const amount = (v, min = 0) => v == null || v === '' || !Number.isFinite(Number(v)) || Number(v) < min ? null : Number(v);
 const product = (...values) => values.includes(0) ? 0 : values.includes(null) ? null : values.reduce((a, b) => a * b, 1);
 const ratio = (a, b) => a == null || !(b > 0) ? null : a / b;
-const fields = ['meters', 'developmentTons', 'tumbeTons', 'tons', 'gradedTons', 'weightedGrade', 'linearDrilling', 'tumbeAnfo', ...INPUT_ROWS.map(([key]) => key)];
+const fields = ['meters', 'developmentTons', 'tumbeTons', 'vaciadoTons', 'movedTons', 'tons', 'gradedTons', 'weightedGrade', 'linearDrilling', 'tumbeAnfo', ...INPUT_ROWS.map(([key]) => key)];
 
 export function sumProduction(records) {
   const total = Object.fromEntries(fields.map(key => [key, 0]));
@@ -66,6 +66,15 @@ export function mineMonth(base, distribution, month) {
   for (const work of base.works) {
     const quantity = quantities[work.id];
     if (!(quantity > 1e-9)) continue;
+    if(work.type==='Vaciado'){
+      const recovery=amount(work.recovery),valid=recovery!==null&&recovery<=1;
+      const tons=valid?quantity*recovery:null;
+      if(!valid)issues.push(work.name+': falta la fracción de mineral producible del vaciado.');
+      details.set(work.id,{...Object.fromEntries(fields.map(k=>[k,0])),holesPerShot:0,
+        movedTons:quantity,vaciadoTons:tons,tons,gradedTons:work.agEq!=null&&tons!=null?tons:0,
+        weightedGrade:work.agEq!=null&&tons!=null?tons*work.agEq:0});
+      continue;
+    }
     const row = sections.get(String(work.section).toLowerCase());
     const section = col => amount(aux[col + row]);
     const linear = work.unit === 'm';
@@ -94,7 +103,8 @@ export function mineMonth(base, distribution, month) {
     const supportArea = product(quantity, coverage, perimeter);
     const gradesKnown = tons != null && work.agEq != null;
     const detail = {
-      meters, developmentTons, tumbeTons, tons,
+      meters, developmentTons, tumbeTons, vaciadoTons:0,
+      movedTons:linear?product(quantity,section('F'),density):quantity, tons,
       gradedTons: gradesKnown ? tons : 0, weightedGrade: gradesKnown ? tons * work.agEq : 0,
       shots, holes, holesPerShot, drillMeters, linearDrilling: linear ? drillMeters : 0,
       primerKg: product(loaded, amount(aux.M29), amount(aux.M28)), anfoKg, tumbeAnfo: tumbeTons > 0 ? anfoKg : 0,

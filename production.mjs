@@ -34,6 +34,7 @@ export function allocateProduction(items,budget,mode='balanced'){
 const nextMonth=m=>{const d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);return d.toISOString().slice(0,7)};
 /** Keep the development allocation; reserve its production first, then limit the stopes. */
 export function limitMonthlyProduction(base,input,adjusted,cal){
+ if(base.works.some(w=>w.type==='Vaciado'))throw Error('El ajuste automático con tope mensual todavía no admite Vaciado. Conserva el programa base o ajusta sus ritmos sin ese tope.');
  const {tick,dateAt}=cal,caps=productionCaps(input.productionCaps||[]),p=JSON.parse(JSON.stringify(adjusted));if(!caps.length)return p;
  const linear=p.leveledSegments.filter(s=>s.unit==='m'),fixed=monthlyProductionTotals(base,linear,cal),byId=new Map(base.works.map(w=>[w.id,w]));
  for(const [month,r]of Object.entries(fixed)){const limit=limitFor(caps,month);if(r.development>limit+EPS)throw Error(month+': solo el Desarrollo aporta '+r.development.toFixed(2)+' t y supera el tope de '+limit+' t. Ajusta los metros de desarrollo o ese límite.');}
