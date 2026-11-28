@@ -20,7 +20,7 @@ for(const file of files){
  }
  if(manifest.files[file]&&!file.endsWith('.html'))assert.equal(createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex'),revisions.files[file]||manifest.files[file],`${file}: cambió respecto de la revisión registrada`);
 }
-assert.ok(!readFileSync(resolve(root,'index.html'),'utf8').includes('reporte-operativo-mina/'));
+for(const file of ['index.html','planeacion.html','comparacion-planes.html'])assert.ok(readFileSync(resolve(root,file),'utf8').includes('class="brand" href="https://minecad-apps.github.io/reporte-operativo-mina/"'),`${file}: el encabezado debe volver al inicio de MineCAD`);
 const base={works:[{id:'a',name:'Acceso',unit:'m',type:'Desarrollo',target:12},{id:'b',name:'Preparación',unit:'m',type:'Preparación',target:6}],dependencies:[{predecessor:'a',successor:'b',mode:'next-week'}]};
 const plan={id:'check',start:'2026-11-02',works:{a:{quantity:12,earliest:'2026-11-02'},b:{quantity:6,earliest:'2026-11-02'}},rates:[{workId:'a',week:'2026-11-02',rate:6},{workId:'b',week:'2026-11-02',rate:6}],pauses:[{workId:'a',from:'2026-11-09',resume:'2026-11-16'}],capacities:[]};
 const result=schedule(base,plan);
