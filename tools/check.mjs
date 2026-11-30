@@ -35,4 +35,5 @@ assert.throws(()=>schedule(cycle,plan),/Ciclo/);
 await import('./check-resources.mjs');
 await import('./check-mines.mjs');
 await import('./check-grades.mjs');
+await import('./check-production.mjs');
 console.log(`OK: sintaxis y referencias de ${files.length} archivos, integridad de módulos y programación con pausa/precedencia.`);

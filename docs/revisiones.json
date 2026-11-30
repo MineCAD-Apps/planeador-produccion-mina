@@ -1,17 +1,17 @@
 {
-  "date": "2026-11-28",
-  "reason": "Barrenos conciliados; planes por mina; vaciado, parámetros y AgEq por zona del escenario de Santa María.",
+  "date": "2026-11-30",
+  "reason": "Barrenos y planes por mina; AgEq por zona; topes mensuales con Vaciado recuperable y toneladas físicas de acarreo.",
   "files": {
-    "app.mjs": "12ece9779f8e88ce1e26cd0da7f17f6213efa41f6b6c49247dd3305626a5294f",
-    "capacity-editor.mjs": "c2069f715db052a666130f1aff0284341c551cd692cb954fc92710acf2851ec3",
-    "capacity.mjs": "e978e954e913784ceac88e4ebeea882e1fbce5c97132e3a84212c6a6564a2d16",
-    "engine.mjs": "f001af96fb13ff1401d346186d70495f8f24143306df35dd808d275153149860",
+    "app.mjs": "3f410dbd02cb769e39423dfb52ef69dbf1cf5f8178df8479ce5990077e2593f1",
+    "capacity-editor.mjs": "4e3c4db9438a98d6daa64fb7abf7b4b5241a22e8ab23b4257d571901a88caa7d",
+    "capacity.mjs": "48e06d19b27259b41b2ad9cd7ba593684c3e8735e4780507f2b231088b70e96f",
+    "engine.mjs": "87eecc78c672d893d6c84c0e62d9cf6c5eb600898ec4dca1e049d93f9968319b",
     "mine-context.mjs": "c19c32fbfe0e8cc01d20146c2de7365afb9496d6b5ca60fe00c7486b63e2b6b2",
-    "mine-production.mjs": "dc97c4783bdb5d3249ee8b12819f638c5cf97854d51644ef04578d03a876c5ea",
-    "plan-signature.mjs": "a8691922241a6c6c6e04c493473fcae7ede0a9d6076721d222ad1c20e34cf0f1",
-    "production.mjs": "43d78e589f90f79dda85be7ad53f9a4d573a83a69d1dfaead5e6359eb8adf33a",
-    "project-sync.mjs": "6bcda07994b3cb589b1053b1cf7df31d70f0ab7d3c7556d863b1581b6b8f8f75",
-    "report-views.mjs": "a78f680d420128421157cfb9f1355aeb58c0f591d5ff1e855550c53693e40f93",
+    "mine-production.mjs": "6e27dd943bbb5667d22f01c4dcd275cae2324b16f5d0c3bf2429cf709cfea875",
+    "plan-signature.mjs": "8c70f89766d5efca8f1c993b6ba779395b741edb79ebf1e950d5ff0c852bc232",
+    "production.mjs": "f0a67191fab00d410a01b5bd26cc998d4aa79c39cf273d707bd168860609c225",
+    "project-sync.mjs": "cf0ae7109a07a56cd5c5f4971c70142f0b474b98f196424e7de7db3a68ee2a84",
+    "report-views.mjs": "c594d984046269925f6b1129d3f06ea0180f2763e396588c019b7ac72013fb62",
     "resources.mjs": "1b71f22ff011744b5861968e92a0e4e7d8b88d92bf832fc2806c1fa1d56b2a13"
   }
 }

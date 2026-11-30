@@ -5,8 +5,8 @@ export const monthName=key=>months[+key.slice(5)-1]+' de '+key.slice(0,4);
 const shortMonth=key=>months[+key.slice(5)-1].slice(0,3)+'-'+key.slice(2,4);
 const dateLabel=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'—';
 
-import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=ageq-1';
-import { RESOURCE_ROWS } from './resources.mjs?v=ageq-1';
+import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=production-vaciado-1';
+import { RESOURCE_ROWS } from './resources.mjs?v=production-vaciado-1';
 
 const num = n => n == null ? '—' : fmt(n);
 const percent = n => n == null ? '—' : fmt(100*n,1)+'%';
