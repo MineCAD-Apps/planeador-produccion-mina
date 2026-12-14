@@ -2,16 +2,21 @@
   "date": "2026-11-30",
   "reason": "Barrenos y planes por mina; AgEq por zona; topes mensuales con Vaciado recuperable y toneladas físicas de acarreo.",
   "files": {
-    "app.mjs": "3f410dbd02cb769e39423dfb52ef69dbf1cf5f8178df8479ce5990077e2593f1",
-    "capacity-editor.mjs": "4e3c4db9438a98d6daa64fb7abf7b4b5241a22e8ab23b4257d571901a88caa7d",
-    "capacity.mjs": "48e06d19b27259b41b2ad9cd7ba593684c3e8735e4780507f2b231088b70e96f",
-    "engine.mjs": "87eecc78c672d893d6c84c0e62d9cf6c5eb600898ec4dca1e049d93f9968319b",
+    "app.mjs": "0a6eec36bbd1f4236bb95646e5444437da2b2385c68cd82c0cd5cf451f31617f",
+    "capacity-editor.mjs": "2f267ca2763f8ae926eee9d61b7884f9fec432ca5aa42c9519fa1f8f11a96323",
+    "capacity.mjs": "b916dbaecd17be229146b2f90a1594100e08e64e3bbb0e90da645e91bb9b3da6",
+    "engine.mjs": "40476cd22fa2741b3359c727381d2251099049d156487fefce41296e45f58699",
     "mine-context.mjs": "c19c32fbfe0e8cc01d20146c2de7365afb9496d6b5ca60fe00c7486b63e2b6b2",
-    "mine-production.mjs": "6e27dd943bbb5667d22f01c4dcd275cae2324b16f5d0c3bf2429cf709cfea875",
-    "plan-signature.mjs": "8c70f89766d5efca8f1c993b6ba779395b741edb79ebf1e950d5ff0c852bc232",
-    "production.mjs": "f0a67191fab00d410a01b5bd26cc998d4aa79c39cf273d707bd168860609c225",
-    "project-sync.mjs": "cf0ae7109a07a56cd5c5f4971c70142f0b474b98f196424e7de7db3a68ee2a84",
-    "report-views.mjs": "c594d984046269925f6b1129d3f06ea0180f2763e396588c019b7ac72013fb62",
-    "resources.mjs": "1b71f22ff011744b5861968e92a0e4e7d8b88d92bf832fc2806c1fa1d56b2a13"
+    "mine-production.mjs": "e8f35840a4fafd61c1920fb40e28d8e411aeb1ae0e33c2d66d9dad564e5ae6fc",
+    "plan-signature.mjs": "2f9e2dccfe14cc927a191bcf2ab155ce2a03783ee0100d0f706a917ed802fd12",
+    "production.mjs": "c02d86bea058d8089d302c3b94b0d2ac2e667f2afcda1c24006fb220a05c849e",
+    "project-sync.mjs": "c86cdc64a9d474e78cc6d942b77119251923a562886860d5dbb90a9bfbb173b2",
+    "report-views.mjs": "24401c58d97964737cf7a74fd98683b68e566b475c437534c0938beb81bb655b",
+    "resources.mjs": "a87b8858838f9c4b66b33513a6ca1320bd5fdc5656f3d1032f5e63e4117a10dc",
+    "api-client.mjs": "7a64058110540a1489ade576d44de7c0cc23d1f9ee70f6ce4f898f0c3e726ace",
+    "fleet-resources.mjs": "f1cdbd01a730bcc6e50259f39b171f303fdd2728ebe5b19e9c76e3d8cdec33d3",
+    "plan-print.mjs": "9cffadfa7b918c6c1353ed594ff6390b922f358f417a63425c3c007d3de89d94",
+    "planning-config.mjs": "a33940ff51c5bef5836ce22ac85ee6ae195980b397ccd4df6d38b6fc3549d43d",
+    "year-range.mjs": "3dfafec00f87a5a8e17883c1c3e193fc170f3d2a95fea9f3d563ab10f1341154"
   }
 }

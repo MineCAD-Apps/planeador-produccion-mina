@@ -5,8 +5,8 @@ export const monthName=key=>months[+key.slice(5)-1]+' de '+key.slice(0,4);
 const shortMonth=key=>months[+key.slice(5)-1].slice(0,3)+'-'+key.slice(2,4);
 const dateLabel=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'—';
 
-import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=production-vaciado-1';
-import { RESOURCE_ROWS } from './resources.mjs?v=production-vaciado-1';
+import { INPUT_ROWS, sumProduction } from './mine-production.mjs?v=sm-duracion-20261213';
+import { RESOURCE_ROWS } from './resources.mjs?v=sm-duracion-20261213';
 
 const num = n => n == null ? '—' : fmt(n);
 const percent = n => n == null ? '—' : fmt(100*n,1)+'%';
@@ -33,7 +33,7 @@ export function resourcesDetailReport(record, r){
  const crewRows = [['raiseHoles','Barrenos de contrapozo'],['drillingShifts','Turnos de barrenación'],
   ['reserveShifts','Turnos de reserva'],['supportShifts','Turnos de sostenimiento']];
  return `<p>${r.workdays} días de trabajo del periodo. Las cuadrillas utilizan los mismos barrenos calculados en Insumos previstos. Rendimientos de barrenación: 50 barrenos/turno en frentes y Tumbe; ${r.settings.raise} en contrapozos. Reserva adicional de turnos por desborde: ${r.settings.overbreak}%.</p>${r.sharedCrew?'<p>Barrenación y sostenimiento comparten personal y máquina. El total suma los turnos antes de redondear; los renglones por actividad muestran demandas equivalentes, no plantillas que deban sumarse.</p>':''}
- <h3>Rendimientos y cuadrillas</h3><table class="input-detail-sheet"><tbody>${dataRows(crewRows,r)}${resourceRows(r)}</tbody></table>
+ <p>Equipos: ${r.baseHours??'—'} h por equipo antes de disponibilidad; 18 h/día, sin domingos y un día de servicio. Disponibilidad Scoop ${r.availability?.scoop??'pendiente'}%, Camión ${r.availability?.truck??'pendiente'}%. Horas requeridas: Scoop ${num(r.fleetHours?.scoop)}, Camión ${num(r.fleetHours?.truck)}.</p><h3>Rendimientos y cuadrillas</h3><table class="input-detail-sheet"><tbody>${dataRows(crewRows,r)}${resourceRows(r)}</tbody></table>
  <p>Anclado y enmallado: ${r.settings.support==null?'rendimiento pendiente':num(r.settings.support)+' m²/turno'}.</p>
  <h3>Insumos previstos</h3><table class="input-detail-sheet"><tbody>${dataRows(INPUT_ROWS,record)}</tbody></table>
  ${[...record.issues,...r.issues].length?`<ul>${[...record.issues,...r.issues].map(issue=>'<li>'+esc(issue)+'</li>').join('')}</ul>`:''}`;

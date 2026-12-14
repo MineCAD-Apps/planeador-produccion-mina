@@ -1,15 +1,16 @@
-import {mineLabel,planLabel,plansForMine,planBase,draftKeys} from './mine-context.mjs?v=production-vaciado-1';
-import {printActivePlan} from './plan-print.mjs?v=production-vaciado-1';
-import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=production-vaciado-1';
-import {availableYears,yearPeriod} from './year-range.mjs?v=production-vaciado-1';
-import {openCapacityEditor} from './capacity-editor.mjs?v=production-vaciado-1';
-import {reconcileProject} from './project-sync.mjs?v=production-vaciado-1';
-import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=production-vaciado-1';
-import {monthlyResources} from './resources.mjs?v=production-vaciado-1';
-import {isRaise} from './capacity.mjs?v=production-vaciado-1';
-import {PlanningClient} from './api-client.mjs?v=production-vaciado-1';
+import {mineLabel,planLabel,plansForMine,planBase,draftKeys} from './mine-context.mjs?v=sm-duracion-20261213';
+import {printActivePlan} from './plan-print.mjs?v=sm-duracion-20261213';
+import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=sm-duracion-20261213';
+import {availableYears,yearPeriod} from './year-range.mjs?v=sm-duracion-20261213';
+import {openCapacityEditor} from './capacity-editor.mjs?v=sm-duracion-20261213';
+import {reconcileProject} from './project-sync.mjs?v=sm-duracion-20261213';
+import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparisonScroll,projectExcelGrid,inputDetailReport,monthName,resourcesDetailReport} from './report-views.mjs?v=sm-duracion-20261213';
+import {fleetResources} from './fleet-resources.mjs?v=sm-duracion-20261213';
+import {monthlyResources} from './resources.mjs?v=sm-duracion-20261213';
+import {isRaise} from './capacity.mjs?v=sm-duracion-20261213';
+import {PlanningClient} from './api-client.mjs?v=sm-duracion-20261213';
 import {planningConfig} from './planning-config.mjs';
-import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=production-vaciado-1';
+import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=sm-duracion-20261213';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(n,d=2)=>n===null||n===undefined?'—':Number(n).toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:d}),clone=x=>JSON.parse(JSON.stringify(x));
 let STORAGE,DRAFT;let base,plan,result,months,productionCache=new Map(),dirty=false,tab='months',reportMonth='',editHandler,proposal,cloud=false,compareMode=document.body.dataset.view==='compare';
 let catalog,currentMine=new URL(location.href).searchParams.get('mina')||localStorage.getItem('minecad.planning.mine')||'unificacion';
@@ -19,7 +20,7 @@ let planningTransport=new PlanningClient(planningConfig);const server=(method,..
 function fail(e){$('#error').textContent=e.message||String(e);$('#error').hidden=false;if(/autoriz|authoriz|Google|conectar|sesión|conexión|confirmación/i.test(e.message||''))$('#connectionTools').hidden=false;console.error(e)}function clearError(){$('#error').hidden=true}function busy(v){for(const el of $$('.toolbar button,.actions button,.filters button,.filters input,.filters select,.tabs button,#mine'))el.disabled=v||!plan}
 function fromCloud(raw){catalog=raw;const project=raw.schemaVersion===3?raw.projects.find(p=>p.id===currentMine):null;if(raw.schemaVersion===3&&!project)throw Error('Mina no encontrada');const b=clone(base);b.mineId=currentMine;b.mines=raw.schemaVersion===3?raw.projects.map(p=>({id:p.id,name:p.name,count:p.tables.OBRAS.length-1})):[{id:'unificacion',name:'Unificación',count:raw.tables.OBRAS.length-1}];b.initial=project?.initial||[];const t=project?project.tables:raw.tables;if(!t.OBRAS||!t.PLANES)throw Error('La base de planeación no tiene la estructura requerida. Revisa la instalación.');const objects=rows=>rows.slice(1).filter(r=>r[0]).map(r=>Object.fromEntries(rows[0].map((h,i)=>[h,r[i]??''])));const works=objects(t.OBRAS);b.works=works.map(w=>({id:w.id,name:w.nombre,type:w.tipo,unit:w.unidad,target:+w.objetivo_total,planned:+w.alcance_programado,area:w.area,section:w.seccion,material:w.material,level:w.nivel,priority:+w.prioridad,resourceGroup:w.grupo_recurso}));b.dependencies=objects(t.PRECEDENCIAS).map(d=>({predecessor:d.antecedente_id,successor:d.dependiente_id,mode:d.regla}));
  const rates=objects(t.RITMOS),scopes=objects(t.PLAN_OBRAS),pauses=objects(t.PAUSAS),caps=objects(t.CAPACIDAD),segments=objects(t.SEGMENTOS||[['plan_id']]);b.plans=objects(t.PLANES).map(p=>({id:p.id,name:p.nombre,comments:p.comentarios,start:p.inicio,createdAt:p.creado,updatedAt:p.actualizado,revision:+p.revision,mineId:currentMine,rates:rates.filter(r=>r.plan_id===p.id).map(r=>({planId:p.id,workId:r.obra_id,week:r.semana,rate:+r.ritmo_semanal})),works:Object.fromEntries(scopes.filter(r=>r.plan_id===p.id).map(r=>[r.obra_id,{quantity:+r.alcance,earliest:r.inicio_minimo,priority:+r.prioridad,resourceGroup:r.grupo_recurso}])),pauses:pauses.filter(r=>r.plan_id===p.id).map(r=>({workId:r.obra_id,from:r.desde,resume:r.retoma})),capacities:caps.filter(r=>r.plan_id===p.id).map(r=>({group:r.grupo_recurso,from:r.desde,capacity:+r.capacidad_semanal,unit:r.unidad})),...(p.huella_ajuste?{levelingSource:p.huella_ajuste,leveledSegments:segments.filter(r=>r.plan_id===p.id).map(r=>({workId:r.obra_id,start:+r.inicio_tick,end:+r.fin_tick,quantity:+r.cantidad,rate:+r.ritmo,group:r.grupo,unit:r.unidad}))}:{})}));
- if(project?.savedPlans)b.plans=plansForMine(project.savedPlans,currentMine);
+ if(project?.savedPlans)b.plans=plansForMine(project.savedPlans,currentMine);b.equipment=t['Ciclos equipos']||[];
  b.fixed.Aux={};
  for(const [i,row] of (t.Aux||[]).entries())for(const [j,value] of row.slice(0,13).entries()){
   if(value!==''&&value!=null)b.fixed.Aux[String.fromCharCode(65+j)+(i+1)]=value;
@@ -86,7 +87,7 @@ function renderWeeks(){
   dependencies:base.dependencies,formatStart:dateAt,formatEnd:endDate
  });
 }
-function resourcesFor(month){return monthlyResources({month,works:base.works,quantities:months[month]||{},details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise,sharedCrew:!!plan.mineSettings?.sharedCrew,bounds:plan.mineSettings?.calendar?{from:dateAt(result.start),to:endDate(result.end)}:undefined})}
+function resourcesFor(month){const r=monthlyResources({month,works:base.works,quantities:months[month]||{},details:productionFor(month).details,crewInputs:plan.crewInputs,isRaise,sharedCrew:!!plan.mineSettings?.sharedCrew,bounds:plan.mineSettings?.calendar?{from:dateAt(result.start),to:endDate(result.end)}:undefined});return currentMine==='santa-maria'?fleetResources(base,plan,month,months[month]||{},r):r}
 function monthlyReport(month){
  return monthlyExcelReport({
   month,mine:$('#mineName').textContent,works:selectedWorks(),quantities:months[month]||{},

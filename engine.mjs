@@ -1,6 +1,6 @@
-import {productionCaps,limitMonthlyProduction} from './production.mjs?v=production-vaciado-1';
-import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=production-vaciado-1';
-import {discreteLevelCapacity} from './capacity.mjs?v=production-vaciado-1';
+import {productionCaps,limitMonthlyProduction} from './production.mjs?v=sm-duracion-20261213';
+import {stableStringify,matchesSignature,planSignatureInputs} from './plan-signature.mjs?v=sm-duracion-20261213';
+import {discreteLevelCapacity} from './capacity.mjs?v=sm-duracion-20261213';
 /** MineCAD planning kernel. UTC dates; continuous six-day work calendar. */
 const MS=86400000,ANCHOR=Date.UTC(2026,9,5)/MS,EPS=1e-8;
 export const day=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error('Fecha inválida: '+s);const n=Date.parse(s+'T00:00:00Z')/MS;if(!Number.isFinite(n)||new Date(n*MS).toISOString().slice(0,10)!==s)throw Error('Fecha inválida: '+s);return n};
@@ -13,7 +13,7 @@ const engineClone=x=>JSON.parse(JSON.stringify(x));
 export function validate(base,plan){
  productionCaps(plan.productionCaps||[]);
  const ids=new Set(),errors=[];try{day(plan.start)}catch(e){errors.push(e.message)}
- for(const w of base.works){if(!w.id||ids.has(w.id))errors.push('ID vacío o duplicado: '+w.id);ids.add(w.id);if(!['m','t'].includes(w.unit))errors.push('Unidad inválida: '+w.id);const p=plan.works[w.id];if(!p||!Number.isFinite(+p.quantity)||+p.quantity<0||+p.quantity>+w.target+EPS)errors.push('Alcance inválido: '+w.id);if(p){try{day(p.earliest)}catch(e){errors.push(e.message)}}}
+ for(const w of base.works){if(!w.id||ids.has(w.id))errors.push('ID vacío o duplicado: '+w.id);ids.add(w.id);if(!['m','t','d'].includes(w.unit))errors.push('Unidad inválida: '+w.id);const p=plan.works[w.id];if(!p||!Number.isFinite(+p.quantity)||+p.quantity<0||+p.quantity>+w.target+EPS)errors.push('Alcance inválido: '+w.id);if(p){try{day(p.earliest)}catch(e){errors.push(e.message)}}}
  for(const d of base.dependencies){if(!ids.has(d.predecessor)||!ids.has(d.successor)||d.predecessor===d.successor)errors.push('Precedencia inválida: '+d.predecessor+' → '+d.successor);if(!['proportional','next-week'].includes(d.mode))errors.push('Regla de precedencia inválida')}
  const seen=new Set();for(const r of plan.rates){const key=r.workId+'|'+r.week;if(!ids.has(r.workId)||!Number.isFinite(+r.rate)||+r.rate<0||seen.has(key))errors.push('Ritmo inválido o repetido: '+key);seen.add(key);try{if((day(r.week)-ANCHOR)%7!==0)errors.push('El ritmo debe iniciar un lunes: '+r.week)}catch(e){errors.push(e.message)}}
  for(const p of plan.pauses){if(!ids.has(p.workId))errors.push('Obra de pausa inválida');try{if(day(p.resume)<=day(p.from))errors.push('La reanudación debe ser posterior a la pausa')}catch(e){errors.push(e.message)}}

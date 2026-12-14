@@ -37,3 +37,8 @@ await import('./check-mines.mjs');
 await import('./check-grades.mjs');
 await import('./check-production.mjs');
 console.log(`OK: sintaxis y referencias de ${files.length} archivos, integridad de módulos y programación con pausa/precedencia.`);
+
+const durationBase={works:[{id:"wait",name:"Vaciado temporal",unit:"d",type:"Vaciado",target:10},{id:"next",name:"Frente",unit:"m",type:"Desarrollo",target:3}],dependencies:[{predecessor:"wait",successor:"next",mode:"proportional"}]};
+const durationPlan={id:"duration-test",start:"2026-12-14",works:{wait:{quantity:10,earliest:"2026-12-15"},next:{quantity:3,earliest:"2026-12-15"}},rates:[{workId:"wait",week:"2026-12-14",rate:6},{workId:"next",week:"2026-12-14",rate:3}],pauses:[],capacities:[]};
+const durationResult=schedule(durationBase,durationPlan);assert.equal(durationResult.rows.wait.end-durationResult.rows.wait.start,10);assert.ok(durationResult.rows.next.start>=durationResult.rows.wait.end);
+console.log("OK: actividad de 10 días y sucesora conservadas sin generar toneladas.");

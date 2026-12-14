@@ -1,4 +1,4 @@
-export const RESOURCE_ROWS = [['crews','Cuadrillas de barrenación'], ['support','Cuadrillas de sostenimiento'], ['crewTotal','Total de cuadrillas']];
+export const RESOURCE_ROWS = [['crews','Cuadrillas de barrenación'], ['support','Cuadrillas de sostenimiento'], ['crewTotal','Total de cuadrillas'],['scoop','Scoop tram necesarios'],['truck','Camiones BP necesarios']];
 export const CREW_INPUTS=[
  ['raise','Contrapozo · barrenos por turno',12,1,15],
  ['overbreak','Reserva de barrenación por desborde (%)',2,0,100],

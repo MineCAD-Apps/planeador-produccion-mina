@@ -1,4 +1,4 @@
-import { limitFor, productionPerMeter } from './production.mjs?v=production-vaciado-1';
+import { limitFor, productionPerMeter } from './production.mjs?v=sm-duracion-20261213';
 
 const zoneGrades = new Map([
   ['Z-UH-1750-N', 182.18], ['Z-UH-1750-S', 182.18], ['Z-UH-1770-S', 147.61],
@@ -67,7 +67,7 @@ export function mineMonth(base, distribution, month) {
   const issues = [];
   for (const work of base.works) {
     const quantity = quantities[work.id];
-    if (!(quantity > 1e-9)) continue;
+    if (!(quantity > 1e-9) || work.unit === 'd') continue;
     if(work.type==='Vaciado'){
       const recovery=amount(work.recovery),valid=recovery!==null&&recovery<=1;
       const tons=valid?quantity*recovery:null;

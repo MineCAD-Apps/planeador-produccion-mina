@@ -19,6 +19,7 @@ export function productionPerMeter(base,w){
 }
 /** Production tonnes per scheduled unit. Vaciado quantities remain physical tonnes moved. */
 export function productionPerUnit(base,w,plan){
+ if(w.unit==='d')return 0;
  if(w.unit==='m')return productionPerMeter(base,w);
  if(w.unit==='t'&&w.type==='Tumbe')return 1;
  if(w.unit==='t'&&w.type==='Vaciado'){
@@ -47,14 +48,14 @@ const nextMonth=m=>{const d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMo
 /** Reserve development production, then allocate the remaining budget to Tumbe and recoverable Vaciado. */
 export function limitMonthlyProduction(base,input,adjusted,cal){
  const {tick,dateAt}=cal,caps=productionCaps(input.productionCaps||[]),p=JSON.parse(JSON.stringify(adjusted));if(!caps.length)return p;
- const linear=p.leveledSegments.filter(s=>s.unit==='m'),fixed=monthlyProductionTotals(base,linear,cal),byId=new Map(base.works.map(w=>[w.id,w]));
+ const linear=p.leveledSegments.filter(s=>s.unit!=='t'),fixed=monthlyProductionTotals(base,linear,cal),byId=new Map(base.works.map(w=>[w.id,w]));
  for(const [month,r]of Object.entries(fixed)){const limit=limitFor(caps,month);if(r.development>limit+EPS)throw Error(month+': solo el Desarrollo aporta '+r.development.toFixed(2)+' t y supera el tope de '+limit+' t. Ajusta los metros de desarrollo o ese límite.');}
- const other=base.works.filter(w=>w.unit!=='m');if(other.some(w=>w.unit!=='t'||!['Tumbe','Vaciado'].includes(w.type)))throw Error('El límite mensual admite toneladas de Tumbe y de Vaciado. Revisa el tipo y unidad de las obras.');
+ const other=base.works.filter(w=>w.unit==='t');if(other.some(w=>w.unit!=='t'||!['Tumbe','Vaciado'].includes(w.type)))throw Error('El límite mensual admite toneladas de Tumbe y de Vaciado. Revisa el tipo y unidad de las obras.');
  const factors=new Map(other.map(w=>[w.id,productionPerUnit(base,w,input)]));
  // Use the same recovery when checking totals, including direct callers outside the page.
  base={...base,works:base.works.map(w=>w.type==='Vaciado'?{...w,recovery:factors.get(w.id)}:w)};
  const remaining=Object.fromEntries(other.map(w=>[w.id,Number(input.works[w.id].quantity)])),done={};
- for(const w of base.works)if(w.unit==='m'){const parts=linear.filter(s=>s.workId===w.id);done[w.id]=parts.length?Math.max(...parts.map(s=>s.end)):tick(input.start);}
+ for(const w of base.works)if(w.unit!=='t'){const parts=linear.filter(s=>s.workId===w.id);done[w.id]=parts.length?Math.max(...parts.map(s=>s.end)):tick(input.start);}
  for(const w of other)if(remaining[w.id]<=EPS)done[w.id]=tick(input.start);
  const deps=new Map(base.works.map(w=>[w.id,base.dependencies.filter(d=>d.successor===w.id)]));
  const rates=new Map(other.map(w=>[w.id,input.rates.filter(r=>r.workId===w.id).map(r=>({...r,t:tick(r.week)})).sort((a,b)=>a.t-b.t)]));
