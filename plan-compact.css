@@ -1,0 +1,24 @@
+html.minecad-planner { color-scheme:light; }
+.minecad-planner body { font:12px/1.4 Inter,system-ui,-apple-system,'Segoe UI',sans-serif; }
+.minecad-planner main { max-width:none; padding:0 14px; margin:12px auto; }
+.minecad-planner .heading { gap:10px; margin-bottom:10px; }
+.minecad-planner .heading .eyebrow { font-size:9px; margin:0 0 3px; }
+.minecad-planner #connection { font-size:10px; margin:0; }
+.minecad-planner h2 { font-size:15px; }.minecad-planner h3 { font-size:13px; }
+.minecad-planner button,.minecad-planner .button,.minecad-planner input,.minecad-planner select { font-size:12px; padding:6px 8px; border-radius:5px; }
+.minecad-planner label { font-size:10px; gap:3px; }.minecad-planner label input,.minecad-planner label select { font-size:12px; }
+.minecad-planner .toolbar,.minecad-planner .filters { padding:10px; margin-bottom:8px; gap:8px; border-radius:7px; }
+.minecad-planner .toolbar label { min-width:220px; }
+.minecad-planner .metrics { gap:8px; margin:10px 0; }.minecad-planner .metric { padding:10px; }
+.minecad-planner .metric strong { font-size:18px; }.minecad-planner .metric .label,.minecad-planner .metric small { font-size:10px; }
+.minecad-planner .tabs { margin:12px 0 10px; }.minecad-planner .tabs button { padding:7px 10px; }
+.minecad-planner .section-title { margin-bottom:8px; gap:10px; }.minecad-planner .section-title p { font-size:11px; }
+.minecad-planner table { font-size:11px; }.minecad-planner th,.minecad-planner td { padding:7px 8px; }
+.minecad-planner .weekly-cell button { font-size:11px; min-height:34px; }
+.minecad-planner .hint,.minecad-planner .note,.minecad-planner footer { font-size:10px; }
+.minecad-planner dialog { font-size:12px; padding:16px; }.minecad-planner .dialog-header { margin-bottom:12px; }
+.minecad-planner .report-title h2 { font-size:16px; }
+.minecad-planner .minecad-planner-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.minecad-planner .minecad-planner-actions a { color:#245e92; font-size:11px; text-decoration:none; padding:4px 0; }
+.minecad-planner .minecad-planner-actions a:hover { text-decoration:underline; }
+@media(max-width:800px){.minecad-planner .heading{gap:8px}.minecad-planner .heading>.actions{gap:6px}.minecad-planner .toolbar label{min-width:100%}.minecad-planner main{padding:0 10px}}
