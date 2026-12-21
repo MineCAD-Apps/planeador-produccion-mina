@@ -41,6 +41,7 @@ await import('./check-resources.mjs');
 await import('./check-mines.mjs');
 await import('./check-grades.mjs');
 await import('./check-production.mjs');
+await import('./check-public-planning.mjs');
 console.log(`OK: sintaxis y referencias de ${files.length} archivos, integridad de módulos y programación con pausa/precedencia.`);
 
 const durationBase={works:[{id:"wait",name:"Vaciado temporal",unit:"d",type:"Vaciado",target:10},{id:"next",name:"Frente",unit:"m",type:"Desarrollo",target:3}],dependencies:[{predecessor:"wait",successor:"next",mode:"proportional"}]};

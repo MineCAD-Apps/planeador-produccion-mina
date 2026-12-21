@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "reason": "Barrenos y planes por mina; AgEq por zona; topes mensuales con Vaciado recuperable y toneladas físicas de acarreo.",
   "files": {
-    "app.mjs": "4a2f92f94e6e1c48329df17ed692bb9169df6bcec6e0b354e4b9b4435e2c4505",
+    "app.mjs": "06d5b89c513f0ca301643500242ab76cf74a99f3dc79d803de6d0dacc0349063",
     "capacity-editor.mjs": "2f267ca2763f8ae926eee9d61b7884f9fec432ca5aa42c9519fa1f8f11a96323",
     "capacity.mjs": "b916dbaecd17be229146b2f90a1594100e08e64e3bbb0e90da645e91bb9b3da6",
     "engine.mjs": "40476cd22fa2741b3359c727381d2251099049d156487fefce41296e45f58699",
@@ -16,7 +16,7 @@
     "api-client.mjs": "7a64058110540a1489ade576d44de7c0cc23d1f9ee70f6ce4f898f0c3e726ace",
     "fleet-resources.mjs": "f1cdbd01a730bcc6e50259f39b171f303fdd2728ebe5b19e9c76e3d8cdec33d3",
     "plan-print.mjs": "9cffadfa7b918c6c1353ed594ff6390b922f358f417a63425c3c007d3de89d94",
-    "planning-config.mjs": "a33940ff51c5bef5836ce22ac85ee6ae195980b397ccd4df6d38b6fc3549d43d",
+    "planning-config.mjs": "0175456ad40456dc386ee447ed5b4f7c5fbb91caec2f52e9c6caa20b67aff54f",
     "year-range.mjs": "3dfafec00f87a5a8e17883c1c3e193fc170f3d2a95fea9f3d563ab10f1341154"
   },
   "presentation": {

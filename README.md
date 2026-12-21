@@ -64,3 +64,5 @@ El programa base sigue siendo preliminar: los picos diarios y las restricciones 
 El visor muestra la zona asignada y su AgEq en los reportes, y el catálogo en Datos de la mina. Los promedios usan toneladas de mineral producible: el vaciado aporta su tonelaje recuperable y el tepetate no aporta mineral. Una zona sin AgEq deja el promedio pendiente en vez de asignar cero o extrapolar por nivel. Cambiar de escenario restaura los valores de su proyecto antes de aplicar su catálogo para evitar que se arrastren leyes de otro plan.
 
 Los rendimientos fechados conservan su vigencia al aplicar el tope: un remanente pequeño importado como último ritmo también afecta al material diferido. Si impide terminar el programa dentro del horizonte de cálculo, se indica la obra, su pendiente y su ritmo final para que se revise; no se aumenta automáticamente el rendimiento.
+
+La consulta usa un JSON público con caché y no requiere iniciar sesión en Google. Consulta [publicación y actualización de los cortes](docs/consulta-publica.md).
