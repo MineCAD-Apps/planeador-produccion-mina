@@ -1,6 +1,8 @@
+import {GanttView} from './gantt-view.mjs?v=gantt-1';
+import {buildProposal,monthList} from './gantt-model.mjs?v=gantt-1';
 import {planningBase} from './planning-data.mjs?v=publico-1';
 import {mineLabel,planLabel,plansForMine,planBase,draftKeys} from './mine-context.mjs?v=sm-duracion-20261213';
-import {printActivePlan} from './plan-print.mjs?v=sm-duracion-20261213';
+import {printActivePlan} from './plan-print.mjs?v=gantt-1';
 import {applyBlockGrades,mineMonth,sumProduction} from './mine-production.mjs?v=sm-duracion-20261213';
 import {availableYears,yearPeriod} from './year-range.mjs?v=sm-duracion-20261213';
 import {openCapacityEditor} from './capacity-editor.mjs?v=sm-duracion-20261213';
@@ -13,12 +15,12 @@ import {PublicPlanningClient} from './public-planning-client.mjs?v=publico-1';
 import {planningConfig} from './planning-config.mjs?v=publico-1';
 import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=sm-duracion-20261213';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(n,d=2)=>n===null||n===undefined?'—':Number(n).toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:d}),clone=x=>JSON.parse(JSON.stringify(x));
-let STORAGE,DRAFT;let base,plan,result,months,productionCache=new Map(),dirty=false,tab='months',reportMonth='',editHandler,proposal,cloud=false,compareMode=document.body.dataset.view==='compare';
+let STORAGE,DRAFT;let base,plan,result,months,productionCache=new Map(),dirty=false,tab='gantt',reportMonth='',editHandler,proposal,cloud=false,compareMode=document.body.dataset.view==='compare';
 let catalog,currentMine=new URL(location.href).searchParams.get('mina')||localStorage.getItem('minecad.planning.mine')||'unificacion';
 function selectMineScope(){({storage:STORAGE,draft:DRAFT}=draftKeys(currentMine));}
 selectMineScope();
 let planningTransport=new PublicPlanningClient(planningConfig);const server=async(method,...args)=>{const value=await planningTransport.call(method,...args);if(planningTransport.status)showSource();return value;};
-function fail(e){$('#error').textContent=e.message||String(e);$('#error').hidden=false;if(/autoriz|authoriz|Google|conectar|sesión|conexión|confirmación/i.test(e.message||''))$('#connectionTools').hidden=false;console.error(e)}function clearError(){$('#error').hidden=true}function busy(v){for(const el of $$('.toolbar button,.actions button,.filters button,.filters input,.filters select,.tabs button,#mine'))el.disabled=v||(!plan&&el.id!=='refresh')}
+function fail(e){$('#error').textContent=e.message||String(e);$('#error').hidden=false;if(/autoriz|authoriz|Google|conectar|sesión|conexión|confirmación/i.test(e.message||''))$('#connectionTools').hidden=false;console.error(e)}function clearError(){$('#error').hidden=true}function busy(v){$('#content').inert=v;for(const el of $$('.toolbar button,.actions button,.filters button,.filters input,.filters select,.tabs button,#mine'))el.disabled=v||(!plan&&el.id!=='refresh')}
 function showSource(){const status=planningTransport.status,node=$('#connection');node.hidden=false;node.textContent=status?.mode==='private'?'Consulta de la cuenta autorizada':(status?.cached?'Último corte guardado · no se pudo comprobar una actualización. ':'Consulta pública · ')+(status?.sourceModifiedAt?'Datos de origen: '+new Date(status.sourceModifiedAt).toLocaleString('es-MX',{timeZone:'America/Mexico_City',dateStyle:'medium',timeStyle:'short'}):'');}
 function fromCloud(raw){catalog=raw;return planningBase(raw,currentMine);}
 
@@ -42,7 +44,7 @@ function productionFor(month){
  }
 function selectedWorks(){const query=$('#search').value.toLocaleLowerCase('es'),type=$('#type').value;return base.works.filter(w=>(!type||w.type===type)&&(!query||[w.id,w.name,w.area].some(v=>String(v).toLocaleLowerCase('es').includes(query))))}
 function metricsHTML(items){return items.map(([label,value,note])=>`<div class="metric"><span class="label">${esc(label)}</span><strong>${value}</strong><small>${esc(note||'')}</small></div>`).join('')}
-function render(){try{clearError();$('#metrics').hidden=compareMode||tab!=='weeks';$('#monthNavigation').hidden=compareMode||tab!=='months';$('#content').classList.toggle('report-canvas',tab==='months');$('#content').classList.toggle('annual-canvas',tab==='annual');$('.hint').hidden=compareMode||tab!=='weeks';if(!compareMode&&tab==='weeks'){
+function render(){try{clearError();syncGanttHistory();$('#content').classList.toggle('gantt-content',tab==='gantt'&&!compareMode);$('#metrics').hidden=compareMode||tab!=='weeks';$('#monthNavigation').hidden=compareMode||tab!=='months';$('#content').classList.toggle('report-canvas',tab==='months');$('#content').classList.toggle('annual-canvas',tab==='annual');$('.hint').hidden=compareMode||tab!=='weeks';if(!compareMode&&tab==='weeks'){
  const sum=sumProduction(monthKeys().map(productionFor));
  $('#metrics').innerHTML=metricsHTML([
   ['Desarrollo + Preparación',fmt(sum.meters),'Metros lineales'],
@@ -54,7 +56,7 @@ function render(){try{clearError();$('#metrics').hidden=compareMode||tab!=='week
  }
  $('#sourceInfo').textContent=compareMode?'':planLabel($('#mineName').textContent,plan);$('#dirty').textContent=dirty?'Cambios sin guardar':'';$('#planName').textContent=plan.name;$('#planComments').textContent=plan.comments||'';
  const warnings=[...(plan.projectUpdates||[]),...(plan.mineSettings?.warnings||[]),...result.warnings];if(plan.productionCaps?.length&&!result.productionAdjustment)warnings.push('Límites mensuales configurados pero aún no aplicados: ejecuta Autoajustar en disparos.');if(!(plan.capacities||[]).length)warnings.push('Capacidad sin definir: no se ha verificado disponibilidad de recursos.');if(result.capacities.length)warnings.push(`${result.capacities.length} intervalos exceden la capacidad declarada. Usa «Proponer ajuste» para revisar una alternativa.`);if(plan.levelingSource&&!plan.leveledSegments)warnings.push('El ajuste guardado no tiene segmentos de ejecución.');$('#warnings').hidden=compareMode;$('#warnings').innerHTML=warnings.length?`<details><summary>${warnings.length} avisos del plan</summary><ul>${warnings.map(w=>'<li>'+esc(w)+'</li>').join('')}</ul></details>`:'';
- if(compareMode)renderComparison();else if(tab==='weeks')renderWeeks();else if(tab==='months')renderMonths();else renderAnnual();}catch(e){fail(e)}}
+ if(compareMode)renderComparison();else if(tab==='gantt')renderGantt();else if(tab==='weeks')renderWeeks();else if(tab==='months')renderMonths();else renderAnnual();}catch(e){fail(e)}}
 function syncYears(){
  const select=$('#year'),previous=select.value;
  const dates=[plan.start,...base.plans.map(p=>p.start),endDate(result.end),months.bounds?.from,months.bounds?.to];
@@ -75,6 +77,11 @@ function visibleWeeks(){
  if(weeks.length>1100)throw Error('Reduce el periodo semanal a 20 años o menos');
  return weeks;
 }
+let ganttView,ganttHistory={key:'',expected:'',undo:[],redo:[]};
+function syncGanttHistory(){const key=currentMine+'/'+plan.id+'/'+plan.revision,value=JSON.stringify(plan);if(ganttHistory.key!==key||ganttHistory.expected!==value)ganttHistory={key,expected:value,undo:[],redo:[]};}
+function applyGantt(next,label){const before=clone(plan),oldDirty=dirty,oldBase=base,oldResult=result,oldMonths=months;try{validate(planBase(base,next),next);schedule(planBase(base,next),next);plan=clone(next);dirty=true;calculate();localStorage.setItem(DRAFT,JSON.stringify({sourceSHA:base.sourceSHA256,plan}));ganttHistory.undo.push({before,beforeDirty:oldDirty,after:clone(plan),label});ganttHistory.undo=ganttHistory.undo.slice(-40);ganttHistory.redo=[];ganttHistory.expected=JSON.stringify(plan);render();ganttView?.root.focus({preventScroll:true});}catch(error){plan=before;dirty=oldDirty;base=oldBase;result=oldResult;months=oldMonths;throw error;}}
+function travelGantt(redo=false){const source=redo?ganttHistory.redo:ganttHistory.undo,target=redo?ganttHistory.undo:ganttHistory.redo,entry=source.at(-1);if(!entry)return;const before=clone(plan);try{plan=clone(redo?entry.after:entry.before);calculate();dirty=redo?true:entry.beforeDirty;if(dirty)localStorage.setItem(DRAFT,JSON.stringify({sourceSHA:base.sourceSHA256,plan}));else localStorage.removeItem(DRAFT);source.pop();target.push(entry);ganttHistory.expected=JSON.stringify(plan);render();ganttView?.root.focus({preventScroll:true});}catch(e){plan=before;calculate();fail(e);}}
+function renderGantt(){ganttView??=new GanttView($('#content'),{render,reveal:()=>{$('#search').value='';$('#type').value='';render();},propose:(id,edit)=>buildProposal(base,plan,id,edit,monthList(period().from,period().to)),apply:applyGantt,undo:()=>travelGantt(),redo:()=>travelGantt(true)});const {from,to}=period();ganttView.render({base,plan,result,works:selectedWorks(),from,to,search:$('#search').value,history:{canUndo:!!ganttHistory.undo.length,canRedo:!!ganttHistory.redo.length,entries:ganttHistory.undo.slice(-8).map(e=>e.label)}});}
 function renderWeeks(){
  $('#content').innerHTML=projectExcelGrid({
   works:selectedWorks(),plan,result,weeks:visibleWeeks(),

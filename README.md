@@ -66,3 +66,5 @@ El visor muestra la zona asignada y su AgEq en los reportes, y el catálogo en D
 Los rendimientos fechados conservan su vigencia al aplicar el tope: un remanente pequeño importado como último ritmo también afecta al material diferido. Si impide terminar el programa dentro del horizonte de cálculo, se indica la obra, su pendiente y su ritmo final para que se revise; no se aumenta automáticamente el rendimiento.
 
 La consulta usa un JSON público con caché y no requiere iniciar sesión en Google. Consulta [publicación y actualización de los cortes](docs/consulta-publica.md).
+
+El planeador abre en [Gantt anual interactivo](docs/gantt-anual.md), con escalas, agrupación, comparación y edición de borradores con vista previa.

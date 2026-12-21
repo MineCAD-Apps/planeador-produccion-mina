@@ -23,7 +23,7 @@ for(const file of files){
 for(const file of ['index.html','planeacion.html','comparacion-planes.html']){
  const html=readFileSync(resolve(root,file),'utf8');
  assert.ok(!/<header\b|<h1\b|id="heading"/.test(html),`${file}: el encabezado pertenece a la navegación de MineCAD y no debe duplicarse`);
- for(const id of ['plannerLink','compareLink','connection','mineName'])assert.ok(html.includes(`id="${id}"`),`${file}: falta el control ${id}`);
+ for(const id of ['plannerLink','compareLink','connection','mineName','from','to','year','mine','plans'])assert.ok(html.includes(`id="${id}"`),`${file}: falta el control ${id}`);
  assert.ok(html.includes('plan-compact.css?v=sin-encabezados-1'),`${file}: el diseño compacto debe cargarse desde el HTML`);
 }
 const base={works:[{id:'a',name:'Acceso',unit:'m',type:'Desarrollo',target:12},{id:'b',name:'Preparación',unit:'m',type:'Preparación',target:6}],dependencies:[{predecessor:'a',successor:'b',mode:'next-week'}]};
@@ -42,6 +42,7 @@ await import('./check-mines.mjs');
 await import('./check-grades.mjs');
 await import('./check-production.mjs');
 await import('./check-public-planning.mjs');
+await import('./check-gantt.mjs');
 console.log(`OK: sintaxis y referencias de ${files.length} archivos, integridad de módulos y programación con pausa/precedencia.`);
 
 const durationBase={works:[{id:"wait",name:"Vaciado temporal",unit:"d",type:"Vaciado",target:10},{id:"next",name:"Frente",unit:"m",type:"Desarrollo",target:3}],dependencies:[{predecessor:"wait",successor:"next",mode:"proportional"}]};

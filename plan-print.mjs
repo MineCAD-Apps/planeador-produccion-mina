@@ -1,4 +1,4 @@
-const labels={weeks:'Programa semanal',months:'Plan mensual',annual:'Resumen anual'};
+const labels={gantt:'Gantt anual',weeks:'Programa semanal',months:'Plan mensual',annual:'Resumen anual'};
 const number=new Intl.NumberFormat('es-MX',{maximumFractionDigits:2});
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
