@@ -1,4 +1,4 @@
-import {GanttView} from './gantt-view.mjs?v=gantt-1';
+import {GanttView} from './gantt-view.mjs?v=gantt-2';
 import {buildProposal,monthList} from './gantt-model.mjs?v=gantt-1';
 import {planningBase} from './planning-data.mjs?v=publico-1';
 import {mineLabel,planLabel,plansForMine,planBase,draftKeys} from './mine-context.mjs?v=sm-duracion-20261213';
