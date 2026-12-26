@@ -11,7 +11,7 @@ import {monthlyExcelReport,annualExcelReport,annualComparisonReport,bindComparis
 import {fleetResources} from './fleet-resources.mjs?v=sm-duracion-20261213';
 import {monthlyResources} from './resources.mjs?v=sm-duracion-20261213';
 import {isRaise} from './capacity.mjs?v=sm-duracion-20261213';
-import {PublicPlanningClient} from './public-planning-client.mjs?v=publico-1';
+import {PublicPlanningClient} from './public-planning-client.mjs?v=sesion-minecad-1';
 import {planningConfig} from './planning-config.mjs?v=publico-1';
 import {schedule,setRate,monthly,newPlan,weekAt,tick,dateAt,endDate,levelCapacity,day,iso,validate} from './engine.mjs?v=sm-duracion-20261213';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=(n,d=2)=>n===null||n===undefined?'—':Number(n).toLocaleString('es-MX',{maximumFractionDigits:d,minimumFractionDigits:d}),clone=x=>JSON.parse(JSON.stringify(x));

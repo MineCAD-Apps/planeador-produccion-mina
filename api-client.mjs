@@ -2,7 +2,9 @@ export const CHANNEL='minecad-planning-v2';
 export function validApiUrl(value){try{const u=new URL(value);return u.origin==='https://script.google.com'&&/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)&&!u.search&&!u.hash}catch{return false}}
 export function isGoogleBridgeOrigin(origin){try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||u.hostname.endsWith('-script.googleusercontent.com'))}catch{return false}}
 export class PlanningClient {
- constructor(config,host=window,doc=document){this.config=config;this.host=host;this.doc=doc;this.pending=new Map;this.source=null;this.origin=null;this.frame=null;this.ready=null;this.disposed=false;this.onMessage=e=>this.receive(e);host.addEventListener('message',this.onMessage)}
+ constructor(config,host=window,doc=document){
+  try{if(host.top!==host&&host.top.location.origin===host.location.origin&&host.top.MineCADSession?.googleClient){const client=host.top.MineCADSession.googleClient('planning',config);host.addEventListener('pagehide',()=>client.dispose(),{once:true});return client;}}catch{}
+  this.config=config;this.host=host;this.doc=doc;this.pending=new Map;this.source=null;this.origin=null;this.frame=null;this.ready=null;this.disposed=false;this.onMessage=e=>this.receive(e);host.addEventListener('message',this.onMessage)}
  connect(){
   if(this.disposed)return Promise.reject(Error('Conexión cerrada'));
   if(this.ready)return this.ready;

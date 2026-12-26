@@ -1,4 +1,4 @@
-import {PlanningClient} from './api-client.mjs?v=sm-duracion-20261213';
+import {PlanningClient} from './api-client.mjs?v=sesion-minecad-1';
 import {validatePlanningSnapshot} from './planning-snapshot-model.mjs?v=publico-1';
 
 export class PublicPlanningClient {

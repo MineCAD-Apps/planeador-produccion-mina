@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "reason": "Barrenos y planes por mina; AgEq por zona; topes mensuales con Vaciado recuperable y toneladas físicas de acarreo.",
   "files": {
-    "app.mjs": "a6951b2793568fc210489b961ed6df7aa17ddcce7008e327f35f4460cea82585",
+    "app.mjs": "8dda6cae228b63620b55185bb663fb8f38fa162eef4d249c78f6960b1ecd24e6",
     "capacity-editor.mjs": "2f267ca2763f8ae926eee9d61b7884f9fec432ca5aa42c9519fa1f8f11a96323",
     "capacity.mjs": "b916dbaecd17be229146b2f90a1594100e08e64e3bbb0e90da645e91bb9b3da6",
     "engine.mjs": "40476cd22fa2741b3359c727381d2251099049d156487fefce41296e45f58699",
@@ -13,14 +13,15 @@
     "project-sync.mjs": "c86cdc64a9d474e78cc6d942b77119251923a562886860d5dbb90a9bfbb173b2",
     "report-views.mjs": "24401c58d97964737cf7a74fd98683b68e566b475c437534c0938beb81bb655b",
     "resources.mjs": "a87b8858838f9c4b66b33513a6ca1320bd5fdc5656f3d1032f5e63e4117a10dc",
-    "api-client.mjs": "7a64058110540a1489ade576d44de7c0cc23d1f9ee70f6ce4f898f0c3e726ace",
+    "api-client.mjs": "c04315e5e53b1ef510fe9542f4fc9242fb773528964e084531d9123573f5253c",
     "fleet-resources.mjs": "f1cdbd01a730bcc6e50259f39b171f303fdd2728ebe5b19e9c76e3d8cdec33d3",
     "plan-print.mjs": "dbbec0b35162c016ca2232a844235f284bbb7909c13bff3ffa40d67cde1a6e46",
     "planning-config.mjs": "0175456ad40456dc386ee447ed5b4f7c5fbb91caec2f52e9c6caa20b67aff54f",
     "year-range.mjs": "3dfafec00f87a5a8e17883c1c3e193fc170f3d2a95fea9f3d563ab10f1341154",
     "gantt-view.mjs": "ebf9dd43623717f2f2f8e72434cd0c3d8784ff7a0e7e071d7ef2c33d7aefbbc5",
     "gantt.css": "1f635114ee21d6cd5938e99b016304aeaffc974b413318c0d321a5f243f943be",
-    "gantt-dependencies.mjs": "52c2c0645bd7c8f2d68f49ea394ccbc391fbffa22f1bfc872ee6d01939d4075a"
+    "gantt-dependencies.mjs": "52c2c0645bd7c8f2d68f49ea394ccbc391fbffa22f1bfc872ee6d01939d4075a",
+    "public-planning-client.mjs": "ada3ec92ac4e064b0f2983d097043fcc350cf8dc749ebd218b14050034213e92"
   },
   "presentation": {
     "date": "2026-12-20",
@@ -28,5 +29,8 @@
   },
   "ganttDependencies": {
     "reason": "Conexiones visibles entre obras sin selección, resaltado de relacionadas y anclaje a barras al cambiar escala o tamaño. Sin cambios de programación ni conexión."
+  },
+  "platformSession": {
+    "reason": "El cliente privado se aloja en la entrada superior de MineCAD cuando se navega desde la sesion compartida. Conserva validacion, metodos y permisos de Google."
   }
 }
